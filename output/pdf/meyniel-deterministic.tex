@@ -86,7 +86,7 @@ Hence if there are fewer than~$\deg(x)$~cops, the robber has a move he can make 
 \[
   c(G)=O\!\left(\frac{n\ln n}{(\delta-1)^{\lfloor(g+1)/4\rfloor}}\right).
 \]
-For some classes of graphs Meyniel's conjecture is known, such as Cayley graphs of abelian groups, see Bradshaw~\cite{bradshaw}. 
+For some classes of graphs Meyniel's conjecture is known, such as Cayley graphs of abelian groups (Bradshaw~\cite{bradshaw}), random and random regular graphs (Pra{\l}at and Wormald~\cite{pw1,pw2}) and graphs of diameter $2$ (Lu and Peng~\cite{lu}). 
 
 \heading{From sublinear bounds to the weak conjecture.}
 Note that~$n$~cops suffice to catch the robber as each cop can occupy a distinct vertex.
@@ -188,8 +188,8 @@ A cop can choose the road to the vertex of larger weight. Multiplying the entrie
  \end{scope}
 }
 \end{tikzpicture}
-\caption{The robber waits.
-The cops choose their replies one at a time and then move together.
+\caption{The robber (R) waits.
+The cops (1,2) choose their replies one at a time and then move together.
 The two entries below each picture are the products of the uncovered fractions at~$j_1$ and~$j_2$.
 Other possible last vertices are left out of this example.}
 \label{fork}
@@ -202,7 +202,7 @@ To begin with, the product is~$1/4$ at each vertex. The first cop uses as weight
 In Section~\ref{play} we shall do this for all cops and all vertices. We will give each cop a vector when she begins to pursue the robber. The vector changes as the cop moves, but we also keep a copy of the initial vector.
 If the robber finally escapes at~$j$, the sum of the initial entries at~$j$ can be at most~$\ln n$.
 To see where the logarithm comes from, observe that a new cop with entry~$g_j$ multiplies the product by~\mbox{$1-g_j$}.
-We may therefore multiply the weight of~$j$ by~$e^{g_j}$ without increasing the weighted product.
+We may therefore multiply the weight of~$j$ by~$e^{g_j}$ without increasing the weighted product (as \mbox{$e^{g_j}(1-g_j)\le1$}).
 The initial sum over all possible last vertices is~$n$, and the product at a vertex where the robber escapes is one.
 
 \heading{Why should a square root appear?}
@@ -210,14 +210,11 @@ Suppose the robber is at~$x$ and a cop is at~$b$.
 Give weight one to each of the~$n$~vertices.
 How large can we make the sum of the entries of the cop's vector?
 We might expect the answer to depend very much on~$x$ and~$b$.
-However, if there are at least~$D$~rounds left, the answer for~$(x,b)$~times the answer for~$(b,x)$ is at least~$n$.
-Thus the average of the two answers is at least~$\sqrt n$.
-We prove this in Section~\ref{exchange} for arbitrary weights, by following just the first move in each of the two games.
+However, if there are at least~$D$~rounds left, the answer for~$(x,b)$~times the answer for~$(b,x)$ is at least~$n$. Thus the average of the two answers is at least~$\sqrt n$. We prove this in Section~\ref{exchange} for arbitrary weights, by following just the first move in each of the two games.
 
 If we could get a contribution of~$1/\sqrt n$ at each vertex from each cop, then a little more than~$\sqrt n\,\ln n$~cops would suffice.
 There are two difficulties.
-A good sum of entries may be very unevenly distributed over the vertices.
-Moreover, we must decide where to send the cop before we know the position~$x$ of the robber on arrival.
+A good sum of entries may be very unevenly distributed over the vertices. Moreover, we will have to decide where to send the cop before we know the position~$x$ of the robber on arrival.
 
 \heading{What can we leave to the next group?}
 We send out a group of cops every~$D$~rounds.
@@ -260,8 +257,8 @@ For vectors~$w,g$ we write~\mbox{$\ip{w}{g}=\sum_{j\in V} w_jg_j$}.
 All weights will be nonnegative, and a weight vector is \emph{supported on} a set if it is zero outside that set.
 
 If there are no moves left and~\mbox{$x\ne b$}, we must have~\mbox{$g_x=0$}.
-This is the only restriction, as the robber can no longer end at any other vertex.
-If~\mbox{$x=b$}, we allow every vector in the cube.
+This is the only restriction.
+If~\mbox{$x=b$}, we allow every vector with entries between $0,1$. 
 This defines~$\HH_0(x,b)$.
 
 For~\mbox{$m\ge1$} we ask that the cop can pass the following test.
@@ -317,8 +314,7 @@ We then call her \emph{active}.
 At this moment, with~$m$~rounds left, we assign her a vector in~$\HH_m(x,b)$, where~$x$ and~$b$ are the current vertices of the robber and the cop.
 The cop stays active until the end.
 
-Let~$C_j$ be the sum of the entries at~$j$ of all the vectors at the moments when the cops became active.
-Thus we add to~$C_j$ only when a new cop becomes active.
+Let~$C_j$ be the sum of the entries at~$j$ of all the vectors at the moments when the cops became active (so the sum of all the initial vectors). We add to~$C_j$ only when a new cop becomes active.
 In addition, each active cop~$i$ has a current vector~$g^i$, which we change after every move.
 We shall use the freedom to choose the weights in~\eqref{test} to make the cops help one another.
 
@@ -354,7 +350,7 @@ Here we use the new vectors of those cops whose moves we have already chosen, an
 Why are these the right weights?
 Take a vertex~$j$ the robber can still reach.
 If one of the other cops has entry one at~$j$, the weight~$w_j$ is zero.
-If all the others have entry zero, cop~$i$ has to take the full weight~$e^{C_j}$ into account.
+On the other hand, if all other cops (than $i$) have entry zero, cop~$i$ has to take the full weight~$e^{C_j}$ into account.
 More precisely, while we choose the move of cop~$i$, the sum we are trying to control is
 \[
                      \sum_j w_j-\ip{w}{g^i}.
@@ -377,7 +373,7 @@ For nonnegative weights~$w$, let
 \[
  M_m(x,b;w)=\max_{g\in\HH_m(x,b)}\ip{w}{g}.
 \]
-We wish to compare this number with the corresponding number when the robber starts at~$b$ and the cop starts at~$x$.
+We want to compare this number corresponding to when the robber start at~$x$ and the cop starts at~$b$ with the corresponding number when the robber starts at~$b$ and the cop starts at~$x$.
 The useful point is that if the largest score in the second game is small, we can write down a good vector for the first game without knowing an optimal strategy in either game.
 
 Suppose, for example, that all vertices are within reach of both players and that we give each vertex weight one.
@@ -386,14 +382,14 @@ In the induction below some vertices may go out of reach, and we must take a lit
 For a vector~\mbox{$v\ge0$}, let~\mbox{$[v]_j=\min\{1,v_j\}$}.
 
 \begin{lemma}\label{reverse}
-Let~\mbox{$w\ge0$} be supported on~$\RR_m(b)$, and let~\mbox{$A>0$}.\\
-If~\mbox{$M_m(b,x;w)\le A$}, then~\mbox{$[w/A]\in\HH_m(x,b)$}.
-\end{lemma}
+Let~\mbox{$w\ge0$} be supported on~$\RR_m(b)$, and let~\mbox{$A>0$}. If~\mbox{$M_m(b,x;w)\le A$}, then
+\begin{align*}
+[w/A]\in\HH_m(x,b).\end{align*}
+\end{lemma} 
 
 \begin{proof}
 We use induction on~$m$.
-If~\mbox{$m=0$} and~\mbox{$x\ne b$}, we have~\mbox{$w_x=0$} because~$w$ is supported on~$\{b\}$.
-This proves the claim in this case, and for~\mbox{$x=b$} there is nothing to show.
+If~\mbox{$m=0$} and~\mbox{$x\ne b$}, we have~\mbox{$w_x=0$} because~$w$ is supported on~$\{b\}$ and hence $[w/A]$ is supported on~$\{b\}$. This proves the claim in this case, as this is the only restriction for a vector in \HH_m(x,b).  For~\mbox{$x=b$} there is nothing to show as every vector with entries between $0,1$ is in $\HH_m(x,b)$.
 
 Let~\mbox{$m\ge1$}.
 We have to pass the test for~$[w/A]$.
@@ -1148,6 +1144,16 @@ R.~Nowakowski and P.~Winkler.
 P.~Pra{\l}at.
 \href{https://ajc.maths.uq.edu.au/pdf/46/ajc_v46_p285.pdf}{When does a random graph have constant cop number?}
 \emph{Australasian Journal of Combinatorics} \textbf{46} (2010), 285--296.
+
+\bibitem{pw1}
+P.~Pra{\l}at and N.~Wormald.
+\doi{10.1002/rsa.20587}{Meyniel's conjecture holds for random graphs}.
+\emph{Random Structures \& Algorithms} \textbf{48} (2016), 396--421.
+
+\bibitem{pw2}
+P.~Pra{\l}at and N.~Wormald.
+\doi{10.1002/rsa.20874}{Meyniel's conjecture holds for random $d$-regular graphs}.
+\emph{Random Structures \& Algorithms} \textbf{55} (2019), 719--741.
 
 \bibitem{quilliot}
 A.~Quilliot.
