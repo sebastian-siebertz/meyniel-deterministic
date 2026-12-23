@@ -25,6 +25,7 @@
 \newcommand{\RR}{\mathcal R}
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
 \newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\introedit}[2]{\textcolor{red}{#1} \textcolor{blue}{#2}}
 \newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
 \pagestyle{fancy}
 \fancyhf{}
@@ -63,24 +64,18 @@ We prove that~\mbox{$\sqrt n\,\ln n+O((\ln n)^2)$}~cops suffice.
 \end{abstract}
 
 \section{Introduction}
-
-How many cops do we need to catch a robber on a graph?
-The cops can always see the robber, and the robber can see all the cops.
-Consider, for instance, a cycle of length at least four.
-Here the robber can easily escape from a single cop.
-It suffices to start at distance two from the cop and then to copy each move of the cop, going clockwise when the cop goes clockwise, and so on.
-Two cops, however, can always win.
-They start at the same vertex and one stays there while the other walks around the cycle until it meets the robber.
-How can the cops help one another on an arbitrary graph?
-
-Let us first recall the rules of the game of Cops and Robbers.
-The game is played on a finite, simple, undirected and connected graph~$G$.
-The cops choose their starting vertices, several cops being allowed to start at the same vertex.
-The robber then chooses a starting vertex.
-Now the two players move alternately, beginning with the cops.
-On a move of the cops, each cop may stay where it is or move to a neighbour.
-The robber has the same choice on the next move.
-Both players see all positions, and the cops win as soon as a cop and the robber occupy the same vertex.
+The Cops and Robber game is a pursuit-evasion game commonly played on graphs, and we assume that the graph~$G$ is simple, undirected, connected, finite and has~$n$~vertices.
+The robber and the team of~$k$~cops are the two players, and they occupy vertices of~$G$.
+Before the game starts, the cops choose their starting vertices, \introedit{where}{with} several cops being allowed to start at the same vertex.
+The robber then chooses his starting vertex.
+All players can see where everyone is.
+On his turn the robber may stay where he is or move to an adjacent vertex.
+On the cops' turn each cop may stay where she is or move to an adjacent vertex.
+The \introedit{player's}{players} play in rounds, and \introedit{in each round}{each round} has two steps, the first for the robber and the second for the cops.
+\introedit{Note that since the graph is finite and connected, it does not matter whether the cops or the robber starts, since if the cops start they can decide to not move in the first step.}{After the starting vertices have been chosen, it does not matter for the cop number who moves first.
+In the usual game the cops move first, so they can simply wait on their first move to play a strategy in which the robber moves first.
+Conversely, if the robber moves first, the cops can treat his new vertex as his starting vertex and play their usual strategy.}
+The cops win as soon as a cop and the robber occupy the same vertex.
 The least number of cops that have a winning strategy is the \emph{cop number}~$c(G)$ of~$G$.
 
 Quilliot~\cite{quilliot} and Nowakowski and Winkler~\cite{nw} independently introduced the game with one cop.
@@ -90,8 +85,6 @@ The conjecture first appeared in print in a paper of Frankl~\cite{frankl}.
 We refer to Baird and Bonato~\cite{survey} for a survey.
 
 In this paper we prove Meyniel's conjecture up to a single logarithmic factor.
-We do so by giving a rule for how the cops can choose their moves, one cop at a time.
-Throughout the paper~$\ln$ denotes the natural logarithm.
 
 \begin{theorem}\label{main}
 For every connected graph~$G$ on~\mbox{$n\ge 2$}~vertices we have
@@ -99,43 +92,49 @@ For every connected graph~$G$ on~\mbox{$n\ge 2$}~vertices we have
                     c(G)\le \sqrt n\,\ln n+O((\ln n)^2).
 \]
 \end{theorem}
+Throughout the paper~$\ln$ denotes the natural logarithm.
 
-\Needspace{6\baselineskip}
-How close is this to the best possible bound?
-Consider the incidence graph of a projective plane of order~$q$.
-It has~\mbox{$2(q^2+q+1)$}~vertices and every vertex has~\mbox{$q+1$}~neighbours.
-As the graph has girth six, a cop that has just moved and missed the robber can rule out at most one neighbour of the robber.
-This is the idea behind the theorem of Aigner and Fromme~\cite{af} that the cop number of a graph of girth at least five is at least its minimum degree.
-Hence we need at least~\mbox{$q+1$}~cops on this graph.
-Such planes exist for every prime power~$q$, so there are arbitrarily large graphs for which we need~$\Omega(\sqrt n)$~cops.
-See also Pra{\l}at~\cite[Theorem~4.1 and Corollary~4.2]{pralat}.
-It remains open whether the factor~$\ln n$ can be removed.
+There are constructions of graphs where~$\Omega(\sqrt n)$~cops are necessary.
+Consider, for example, the incidence graph of a projective plane of order~$q$.
+It has~\mbox{$2(q^2+q+1)$}~vertices, every vertex has~\mbox{$q+1$}~neighbours and the graph has girth six.
+Such planes exist for every prime power~$q$.
+Aigner and Fromme~\cite{af} showed that the cop number of a graph of girth at least five is at least its minimum degree.
+Hence we need at least~\mbox{$q+1$}~cops on this graph, see also Pra{\l}at~\cite[Theorem~4.1 and Corollary~4.2]{pralat}.
+Note that if a graph has girth at least five and the robber is at a vertex~$x$, \introedit{each cop has at most one neighbour in~$N(x)$}{each cop who has not caught him can rule out at most one vertex of~$N(x)$.
+If she is in~$N(x)$, she rules out only her own vertex, since there is no triangle.
+Otherwise she has at most one neighbour in~$N(x)$, since there is no cycle of length four}.
+Hence if there are \introedit{less}{fewer} than~$\deg(x)$~cops, the robber has a move he can make without being caught in the round.
+
+Clow~\cite[Theorem~1.1]{clow} also gave an upper bound in terms of the girth~$g$ and the minimum degree~\mbox{$\delta\ge 2$}, namely
+\[
+  c(G)=O\!\left(\frac{n\ln n}{(\delta-1)^{\lfloor(g+1)/4\rfloor}}\right).
+\]
+For some classes of graphs the full conjecture is known.
+For instance, Bradshaw~\cite{bradshaw} proved that~\mbox{$c(G)\le 7\sqrt n$} for every connected Cayley graph of an abelian group.
 
 \heading{From sublinear bounds to the weak conjecture.}
+Note that~$n$~cops suffice to catch the robber as each cop can occupy a distinct vertex.
 Frankl~\cite{frankl} showed that~$O(n\ln\ln n/\ln n)$~cops suffice, and Chiniforooshan~\cite{chin} brought this down to~$O(n/\ln n)$.
 Lu and Peng~\cite{lu} and, independently, Scott and Sudakov~\cite{scott} obtained the bound
 \[
                      \frac{n}{2^{(1-o(1))\sqrt{\log_2 n}}}.
 \]
 Frieze, Krivelevich and Loh~\cite{fkl} obtained a similar bound when the robber may move faster.
-The denominator grows faster than any fixed power of~$\ln n$, yet more slowly than~$n^\varepsilon$ for every~\mbox{$\varepsilon>0$}.
-Do~\mbox{$O(n^{1-\varepsilon})$}~cops suffice for some fixed~\mbox{$\varepsilon>0$}?
-This became known as the \emph{weak Meyniel conjecture}.
+Note that the denominator grows faster than any fixed power of~$\ln n$, yet more slowly than~$n^\varepsilon$ for every~\mbox{$\varepsilon>0$}.
+Until recently, the \emph{weak Meyniel conjecture} was also open.
+It \introedit{asks}{asks whether}~\mbox{$O(n^{1-\varepsilon})$}~cops can win the game for some fixed~\mbox{$\varepsilon>0$}.
 
 Very recently, Erde~\cite{erde} and, independently, Geneson~\cite{gen1} answered this question by proving that~$O(n^{3/4}\ln n)$~cops suffice.
 In two further projects written in Lean, Geneson reports bounds of~\mbox{$n^{2/3+o(1)}$}~\cite{gen2} and~\mbox{$n^{17/28+o(1)}$}~\cite{gen3}.
 
-\heading{Walks and their last vertices.}
-How much can a single cop do on its own?
+One important step in the resolution of the weak Meyniel conjecture is to study how much one cop can do to try and catch the robber.
 Let~$D$ be the diameter of the graph.
-If the cop knew where the robber would be after~$D$~rounds, it could simply go there and wait.
+If the cop knew where the robber would be after~$D$~rounds, she could simply go there and wait.
 A uniform guess would be correct with probability~$1/n$.
 How much can the cop gain by watching the robber along the way?
-
-A beautiful observation of Erde~\cite[Lemma~3.3]{erde} gives an answer to this question.
-Suppose that the robber chooses a walk of length~\mbox{$T=\lceil D\ln n\rceil$} in advance, according to any distribution known to the cop.
-The cop sees the walk one step at a time.
-It can then catch the robber during the walk with probability~$\Omega(1/\sqrt n)$.
+We allow the robber to wait at any step of a walk.
+Suppose that the robber chooses his walk of length~\mbox{$T=\lceil D\ln n\rceil$} in advance, according to any distribution known to the cop.
+Erde~\cite[Lemma~3.3]{erde} showed that even if she sees the walk only one step at a time, she can catch him during the walk with probability~$\Omega(1/\sqrt n)$.
 
 To see how this helps against a robber who reacts to the cops, start with the list of all~$M$~walks of length~$T$.
 Give the walks on the list equal probability and choose a strategy for one cop as above.
@@ -143,22 +142,17 @@ Delete all the walks on which this cop catches the robber and repeat.
 After~$k$~choices at most~\mbox{$M(1-c/\sqrt n)^k$}~walks remain, for some constant~\mbox{$c>0$}.
 Once the list is empty, the cops can play their strategies together, since every play of the robber gives one of the original walks.
 This argument of Erde gives a bound of order~$\sqrt n\,\ln M$.
-Even the choice of whether to wait or move in each round, however, gives at least~$2^T$~walks.
+However, even the choice of whether to wait or move in each round gives at least~$2^T$~walks.
 
 \heading{Our approach.}
-Can we count just the~$n$~possible last vertices?
-This would replace~$\ln M$ by~$\ln n$.
-Of course, we could send one cop to each vertex and wait.
-To get the desired bound, however, we need each cop to help at many vertices, even though it can be at only one of them in the last round.
+If~$M$ denoted just the number of possible end vertices, then~$\ln M$ would be at most~$\ln n$.
 
-Suppose, for instance, that a cop comes to a fork in the road.
-One road leads to~$j_1$ and the other to~$j_2$, and the cop can still reach either vertex just in time.
-May we count half a cop at each of them?
-If a second cop comes to the same fork, we can wait until the first cop has chosen a road and then send the second cop along the other one.
-
-There remains the question of how to get the cops to the right forks in the first place.
+Suppose that a cop is at a vertex with two short paths to~$j_1$ and~$j_2$, but taking a path to one of the vertices increases the distance to the other.
+May we count half a cop on each of the paths?
+If a second cop comes to the same vertex, we can wait until the first cop has chosen a path and then send the second cop along the other one.
+There remains the question of how to get the cops to the right vertices in the first place.
 Here we use an idea suggested by Geneson's comparison of the two directions of copying a walk~\cite{gen3}.
-We compare the advantage of sending a cop to~$b$ when the robber is at~$x$ with that of sending it to~$x$ when the robber is at~$b$.
+We compare the advantage of sending a cop to~$b$ when the robber is at~$x$ with that of sending her to~$x$ when the robber is at~$b$.
 This comparison will allow us to choose where to send the cop even before we know where the robber will be when the cop arrives.
 
 \Needspace{13\baselineskip}
@@ -168,7 +162,7 @@ We first give an informal account of the proof.
 Let~$V$ be the vertex set of~$G$ and let~$D$ be its diameter.
 Write~\mbox{$n=|V|$} and~\mbox{$L=\ln n$}.
 Fix a last round~\mbox{$T\ge D$}.
-We let all cops wait on their very first move.
+In the usual game we let all cops wait on their very first move.
 From now on, in each round the robber moves first and the cops reply.
 We even allow the game to go on after the players meet.
 Our aim is to have a cop at the vertex of the robber at the end of round~$T$.
@@ -245,10 +239,10 @@ The first cop uses as weights the fractions left uncovered by the second cop.
 These are equal, so the first cop may choose the upper road.
 The second cop now uses the new fractions~$(0,1)$ of the first cop and takes the lower road.
 The sum of the products goes from~$1/2$ to~$1/2$ to~$0$, although the product at~$j_2$ went up after the first choice.
-Whichever of~$j_1$ and~$j_2$ the robber now chooses, one of the cops can meet it there.
+Whichever of~$j_1$ and~$j_2$ the robber now chooses, one of the cops can meet him there.
 
 In Section~\ref{play} we shall do this for all cops and all vertices.
-We will give each cop a vector when it begins to pursue the robber.
+We will give each cop a vector when she begins to pursue the robber.
 The vector changes as the cop moves, but we also keep a copy of the initial vector.
 If the robber finally escapes at~$j$, the sum of the initial entries at~$j$ can be at most~$\ln n$.
 To see where the logarithm comes from, observe that a new cop with entry~$g_j$ multiplies the product by~\mbox{$1-g_j$}.
@@ -362,9 +356,9 @@ Let us now see how the cops can help each other.
 \heading{The vectors of a team.}
 We allow the cops to start pursuing the robber at different times.
 Until then they may wait or walk to a vertex chosen for them.
-A cop begins its pursuit just before a round, once the previous moves are complete.
-We then call it \emph{active}.
-At this moment, with~$m$~rounds left, we assign it a vector in~$\HH_m(x,b)$, where~$x$ and~$b$ are the current vertices of the robber and the cop.
+A cop begins her pursuit just before a round, once the previous moves are complete.
+We then call her \emph{active}.
+At this moment, with~$m$~rounds left, we assign her a vector in~$\HH_m(x,b)$, where~$x$ and~$b$ are the current vertices of the robber and the cop.
 The cop stays active until the end.
 
 Let~$C_j$ be the sum of the entries at~$j$ of all the vectors at the moments when the cops became active.
@@ -1123,10 +1117,20 @@ W.~Baird and A.~Bonato.
 \doi{10.4310/JOC.2012.v3.n2.a6}{Meyniel's conjecture on the cop number: a survey}.
 \emph{Journal of Combinatorics} \textbf{3} (2012), 225--238.
 
+\bibitem{bradshaw}
+P.~Bradshaw.
+\doi{10.1016/j.disc.2019.06.002}{A proof of the Meyniel conjecture for Abelian Cayley graphs}.
+\emph{Discrete Mathematics} \textbf{343} (2020), 111546.
+
 \bibitem{chin}
 E.~Chiniforooshan.
 \doi{10.1002/jgt.20291}{A better bound for the cop number of general graphs}.
 \emph{Journal of Graph Theory} \textbf{58} (2008), 45--48.
+
+\bibitem{clow}
+A.~Clow.
+\href{https://arxiv.org/abs/2306.00220}{Graphs with large girth and small cop number}.
+Preprint, arXiv:2306.00220, 2023, revised 2024.
 
 \bibitem{lean}
 L.~de Moura and S.~Ullrich.
