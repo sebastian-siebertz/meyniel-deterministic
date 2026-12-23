@@ -218,13 +218,10 @@ A good sum of entries may be very unevenly distributed over the vertices. Moreov
 
 \heading{What can we leave to the next group?}
 We send out a group of cops every~$D$~rounds.
-Let us write down how much we still need at each last vertex.
-Initially we need a little more than~$L$ at each vertex, so the Euclidean length of this vector is a little more than~$\sqrt n\,L$.
-We shall see that this length is a good measure of how many cops we still need.
+Consider a vector which saves how much we still need to contribute at each last vertex and let $R$ be an upper bound on the length of this vector. Initially we need a little more than~$L$ at each vertex, so the Euclidean length of this vector is a little more than~$\sqrt n\,L$. We shall see that this length is a good measure of how many cops we still need.
 
 A group of~$k$~cops may contribute very little at some vertices.
-We shall keep an upper bound~$R$ on the length of the vector.
-Our main lemma will allow us to lower this bound by at least~\mbox{$k-O(L)$}, for a suitable choice of~$k$.
+Our main lemma will allow us to lower $R$ by at least~\mbox{$k-O(L)$}, for a suitable choice of~$k$.
 The vector that we pass to the next group may depend on~$x$, since by then we have seen where the robber is.
 In Section~\ref{groups} we use the lemma to prove Theorem~\ref{main}.
 Each group lowers the bound~$R$ by a fixed proportion or more.
