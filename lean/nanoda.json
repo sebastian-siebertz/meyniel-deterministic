@@ -1,0 +1,12 @@
+{
+  "export_file_path": "theorem.ndjson",
+  "num_threads": 4,
+  "nat_extension": true,
+  "string_extension": true,
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "unpermitted_axiom_hard_error": true,
+  "pp_declars": ["Pursuit.meyniel_logarithmic"],
+  "pp_to_stdout": true,
+  "pp_options": {"proofs": false, "width": 100},
+  "print_success_message": true
+}

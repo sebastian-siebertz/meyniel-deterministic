@@ -1,0 +1,1208 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype}
+\usepackage[all,defaultlines=3]{nowidow}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{xcolor,caption,fancyhdr}
+\usepackage{enumitem,needspace,booktabs,tabularx}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182D43}
+\definecolor{sea}{HTML}{006964}
+\definecolor{rust}{HTML}{A54021}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={Meyniel's conjecture up to a logarithmic factor},
+ pdfauthor={Sebastian Siebertz and Alexandra Wesolek},pdfdisplaydoctitle}
+\urlstyle{same}
+\captionsetup{font=small,labelfont=bf,margin=4mm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Sebastian Siebertz and Alexandra Wesolek}
+\fancyhead[R]{\small\color{ink}Meyniel's conjecture up to a logarithmic factor}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.2em}
+\setlist{itemsep=3pt,topsep=5pt}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{ink}Meyniel's conjecture up to a logarithmic factor\par}
+  \vspace{6mm}
+  \begin{minipage}[t]{.46\linewidth}\centering
+    {\large Sebastian Siebertz}\\[3pt]
+    \small University of Bremen, Germany\\
+    \href{mailto:siebertz@uni-bremen.de}{\texttt{siebertz@uni-bremen.de}}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.53\linewidth}\centering
+    {\large Alexandra Wesolek}\\[3pt]
+    \small CNRS, LaBRI, University of Bordeaux, France\\
+    \href{mailto:alexandra.wesolek@u-bordeaux.fr}{\texttt{alexandra.wesolek@u-bordeaux.fr}}
+  \end{minipage}
+  \par\vspace{4mm}
+  {\small Draft of 23 December 2026}
+\end{center}
+
+\begin{abstract}
+Meyniel conjectured that~$O(\sqrt n)$~cops suffice to catch a robber on every connected graph with~$n$~vertices.
+We prove that~\mbox{$\sqrt n\,\ln n+O((\ln n)^2)$}~cops suffice.
+\end{abstract}
+
+\section{Introduction}
+
+How many cops do we need to catch a robber on a graph?
+The cops can always see the robber, and the robber can see all the cops.
+Consider, for instance, a cycle of length at least four.
+Here the robber can easily escape from a single cop.
+It suffices to start at distance two from the cop and then to copy each move of the cop, going clockwise when the cop goes clockwise, and so on.
+Two cops, however, can always win.
+They start at the same vertex and one stays there while the other walks around the cycle until it meets the robber.
+How can the cops help one another on an arbitrary graph?
+
+Let us first recall the rules of the game of Cops and Robbers.
+The game is played on a finite, simple, undirected and connected graph~$G$.
+The cops choose their starting vertices, several cops being allowed to start at the same vertex.
+The robber then chooses a starting vertex.
+Now the two players move alternately, beginning with the cops.
+On a move of the cops, each cop may stay where it is or move to a neighbour.
+The robber has the same choice on the next move.
+Both players see all positions, and the cops win as soon as a cop and the robber occupy the same vertex.
+The least number of cops that have a winning strategy is the \emph{cop number}~$c(G)$ of~$G$.
+
+Quilliot~\cite{quilliot} and Nowakowski and Winkler~\cite{nw} independently introduced the game with one cop.
+Aigner and Fromme~\cite{af} introduced the cop number.
+In 1985, Meyniel conjectured that there is a constant~$C$ such that~\mbox{$c(G)\le C\sqrt n$} for every connected graph~$G$ with~$n$~vertices.
+The conjecture first appeared in print in a paper of Frankl~\cite{frankl}.
+We refer to Baird and Bonato~\cite{survey} for a survey.
+
+In this paper we prove Meyniel's conjecture up to a single logarithmic factor.
+We do so by giving a rule for how the cops can choose their moves, one cop at a time.
+Throughout the paper~$\ln$ denotes the natural logarithm.
+
+\begin{theorem}\label{main}
+For every connected graph~$G$ on~\mbox{$n\ge 2$}~vertices we have
+\[
+                    c(G)\le \sqrt n\,\ln n+O((\ln n)^2).
+\]
+\end{theorem}
+
+\Needspace{6\baselineskip}
+How close is this to the best possible bound?
+Consider the incidence graph of a projective plane of order~$q$.
+It has~\mbox{$2(q^2+q+1)$}~vertices and every vertex has~\mbox{$q+1$}~neighbours.
+As the graph has girth six, a cop that has just moved and missed the robber can rule out at most one neighbour of the robber.
+This is the idea behind the theorem of Aigner and Fromme~\cite{af} that the cop number of a graph of girth at least five is at least its minimum degree.
+Hence we need at least~\mbox{$q+1$}~cops on this graph.
+Such planes exist for every prime power~$q$, so there are arbitrarily large graphs for which we need~$\Omega(\sqrt n)$~cops.
+See also Pra{\l}at~\cite[Theorem~4.1 and Corollary~4.2]{pralat}.
+It remains open whether the factor~$\ln n$ can be removed.
+
+\heading{From sublinear bounds to the weak conjecture.}
+Frankl~\cite{frankl} showed that~$O(n\ln\ln n/\ln n)$~cops suffice, and Chiniforooshan~\cite{chin} brought this down to~$O(n/\ln n)$.
+Lu and Peng~\cite{lu} and, independently, Scott and Sudakov~\cite{scott} obtained the bound
+\[
+                     \frac{n}{2^{(1-o(1))\sqrt{\log_2 n}}}.
+\]
+Frieze, Krivelevich and Loh~\cite{fkl} obtained a similar bound when the robber may move faster.
+The denominator grows faster than any fixed power of~$\ln n$, yet more slowly than~$n^\varepsilon$ for every~\mbox{$\varepsilon>0$}.
+Do~\mbox{$O(n^{1-\varepsilon})$}~cops suffice for some fixed~\mbox{$\varepsilon>0$}?
+This became known as the \emph{weak Meyniel conjecture}.
+
+Very recently, Erde~\cite{erde} and, independently, Geneson~\cite{gen1} answered this question by proving that~$O(n^{3/4}\ln n)$~cops suffice.
+In two further projects written in Lean, Geneson reports bounds of~\mbox{$n^{2/3+o(1)}$}~\cite{gen2} and~\mbox{$n^{17/28+o(1)}$}~\cite{gen3}.
+
+\heading{Walks and their last vertices.}
+How much can a single cop do on its own?
+Let~$D$ be the diameter of the graph.
+If the cop knew where the robber would be after~$D$~rounds, it could simply go there and wait.
+A uniform guess would be correct with probability~$1/n$.
+How much can the cop gain by watching the robber along the way?
+
+A beautiful observation of Erde~\cite[Lemma~3.3]{erde} gives an answer to this question.
+Suppose that the robber chooses a walk of length~\mbox{$T=\lceil D\ln n\rceil$} in advance, according to any distribution known to the cop.
+The cop sees the walk one step at a time.
+It can then catch the robber during the walk with probability~$\Omega(1/\sqrt n)$.
+
+To see how this helps against a robber who reacts to the cops, start with the list of all~$M$~walks of length~$T$.
+Give the walks on the list equal probability and choose a strategy for one cop as above.
+Delete all the walks on which this cop catches the robber and repeat.
+After~$k$~choices at most~\mbox{$M(1-c/\sqrt n)^k$}~walks remain, for some constant~\mbox{$c>0$}.
+Once the list is empty, the cops can play their strategies together, since every play of the robber gives one of the original walks.
+This argument of Erde gives a bound of order~$\sqrt n\,\ln M$.
+Even the choice of whether to wait or move in each round, however, gives at least~$2^T$~walks.
+
+\heading{Our approach.}
+Can we count just the~$n$~possible last vertices?
+This would replace~$\ln M$ by~$\ln n$.
+Of course, we could send one cop to each vertex and wait.
+To get the desired bound, however, we need each cop to help at many vertices, even though it can be at only one of them in the last round.
+
+Suppose, for instance, that a cop comes to a fork in the road.
+One road leads to~$j_1$ and the other to~$j_2$, and the cop can still reach either vertex just in time.
+May we count half a cop at each of them?
+If a second cop comes to the same fork, we can wait until the first cop has chosen a road and then send the second cop along the other one.
+
+There remains the question of how to get the cops to the right forks in the first place.
+Here we use an idea suggested by Geneson's comparison of the two directions of copying a walk~\cite{gen3}.
+We compare the advantage of sending a cop to~$b$ when the robber is at~$x$ with that of sending it to~$x$ when the robber is at~$b$.
+This comparison will allow us to choose where to send the cop even before we know where the robber will be when the cop arrives.
+
+\Needspace{13\baselineskip}
+\section{An outline of the proof}\label{outline}
+
+We first give an informal account of the proof.
+Let~$V$ be the vertex set of~$G$ and let~$D$ be its diameter.
+Write~\mbox{$n=|V|$} and~\mbox{$L=\ln n$}.
+Fix a last round~\mbox{$T\ge D$}.
+We let all cops wait on their very first move.
+From now on, in each round the robber moves first and the cops reply.
+We even allow the game to go on after the players meet.
+Our aim is to have a cop at the vertex of the robber at the end of round~$T$.
+Clearly this suffices to win the ordinary game.
+
+\heading{How much can we ask of one cop?}
+Let us look more closely at the two roads.
+In Figure~\ref{fork} two rounds are left.
+We are interested in two of the possible last vertices,~$j_1$ and~$j_2$.
+Either cop can go to either vertex.
+We therefore give each cop the vector~$(1/2,1/2)$.
+What is the meaning of this vector?
+
+Suppose we give the two vertices weights~$w_1$ and~$w_2$.
+A cop can choose the road to the vertex of larger weight.
+The value of this choice is at least~\mbox{$(w_1+w_2)/2$}, which is just the value of our vector with these weights.
+The important point is that we may wait with the choice of the weights until we have seen the move of the robber.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},
+ site/.style={draw=ink,circle,inner sep=2pt,fill=white},
+ cop/.style={fill=sea,rectangle,minimum width=5mm,minimum height=5mm,inner sep=0pt,text=white},
+ rob/.style={fill=rust,circle,minimum size=5.5mm,inner sep=0pt,text=white}]
+\foreach \p/\labeltxt/\Q in
+ {0/{Before either choice}/{(1/4,\,1/4)},1/{After the first choice}/{(0,\,1/2)},2/{After both choices}/{(0,\,0)}} {
+ \begin{scope}[xshift=\p*5.13cm]
+ \coordinate (x) at (-1.78,0);
+ \coordinate (b) at (1.78,0);
+ \coordinate (j1) at (-.73,.94);
+ \coordinate (j2) at (-.73,-.94);
+ \coordinate (r1) at (.73,.94);
+ \coordinate (r2) at (.73,-.94);
+ \draw[ink!77,semithick] (x)--(j1)--(r1)--(b)--(r2)--(j2)--cycle;
+ \ifnum\p>0
+   \draw[sea,very thick,-{Stealth},shorten <=9pt,shorten >=10pt] (b)--(r1);
+   \node[cop] at (r1) {$1$};
+ \else
+   \node[site] at (r1) {};
+ \fi
+ \ifnum\p>1
+   \draw[sea,very thick,-{Stealth},shorten <=4pt,shorten >=10pt] (b)--(r2);
+   \node[cop] at (r2) {$2$};
+ \else
+   \node[site] at (r2) {};
+ \fi
+ \ifcase\p
+   \node[cop,minimum width=8mm] at (b) {$1,2$};
+ \or
+   \node[cop] at (b) {$2$};
+ \or
+   \node[site] at (b) {};
+ \fi
+ \node[rob] at (x) {R};
+ \node[site,label=above:$j_1$] at (j1) {};
+ \node[site,label=below:$j_2$] at (j2) {};
+ \node at (0,1.98) {\labeltxt};
+ \node at (0,-1.96) {$q=\Q$};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{The robber waits.
+The cops choose their replies one at a time and then move together.
+The two entries below each picture are the products of the uncovered fractions at~$j_1$ and~$j_2$.
+Other possible last vertices are left out of this example.}
+\label{fork}
+\end{figure}
+
+\heading{How should the two cops move?}
+Let us call~\mbox{$1-g_j$} the fraction left uncovered at~$j$ by a cop with vector~$g$.
+We multiply the uncovered fractions of the two cops, separately for each vertex.
+To begin with, the product is~$1/4$ at each vertex.
+The first cop uses as weights the fractions left uncovered by the second cop.
+These are equal, so the first cop may choose the upper road.
+The second cop now uses the new fractions~$(0,1)$ of the first cop and takes the lower road.
+The sum of the products goes from~$1/2$ to~$1/2$ to~$0$, although the product at~$j_2$ went up after the first choice.
+Whichever of~$j_1$ and~$j_2$ the robber now chooses, one of the cops can meet it there.
+
+In Section~\ref{play} we shall do this for all cops and all vertices.
+We will give each cop a vector when it begins to pursue the robber.
+The vector changes as the cop moves, but we also keep a copy of the initial vector.
+If the robber finally escapes at~$j$, the sum of the initial entries at~$j$ can be at most~$\ln n$.
+To see where the logarithm comes from, observe that a new cop with entry~$g_j$ multiplies the product by~\mbox{$1-g_j$}.
+We may therefore multiply the weight of~$j$ by~$e^{g_j}$ without increasing the weighted product.
+The initial sum over all possible last vertices is~$n$, and the product at a vertex where the robber escapes is one.
+
+\heading{Why should a square root appear?}
+Suppose the robber is at~$x$ and a cop is at~$b$.
+Give weight one to each of the~$n$~vertices.
+How large can we make the sum of the entries of the cop's vector?
+We might expect the answer to depend very much on~$x$ and~$b$.
+However, if there are at least~$D$~rounds left, the answer for~$(x,b)$~times the answer for~$(b,x)$ is at least~$n$.
+Thus the average of the two answers is at least~$\sqrt n$.
+We prove this in Section~\ref{exchange} for arbitrary weights, by following just the first move in each of the two games.
+
+If we could get a contribution of~$1/\sqrt n$ at each vertex from each cop, then a little more than~$\sqrt n\,\ln n$~cops would suffice.
+There are two difficulties.
+A good sum of entries may be very unevenly distributed over the vertices.
+Moreover, we must decide where to send the cop before we know the position~$x$ of the robber on arrival.
+
+\heading{What can we leave to the next group?}
+We send out a group of cops every~$D$~rounds.
+Let us write down how much we still need at each last vertex.
+Initially we need a little more than~$L$ at each vertex, so the Euclidean length of this vector is a little more than~$\sqrt n\,L$.
+We shall see that this length is a good measure of how many cops we still need.
+
+A group of~$k$~cops may contribute very little at some vertices.
+We shall keep an upper bound~$R$ on the length of the vector.
+Our main lemma will allow us to lower this bound by at least~\mbox{$k-O(L)$}, for a suitable choice of~$k$.
+The vector that we pass to the next group may depend on~$x$, since by then we have seen where the robber is.
+In Section~\ref{groups} we use the lemma to prove Theorem~\ref{main}.
+Each group lowers the bound~$R$ by a fixed proportion or more.
+After~$O(L)$~groups the remaining request is smaller than the little extra amount we asked for at the beginning.
+The total error is~$O(L^2)$.
+
+To prove the main lemma we keep a table with one row for each possible position~$x$ of the robber on arrival and one column for each possible last vertex~$j$.
+For each of the~$n^2$ pairs~$(x,j)$ we measure how far we are behind at~$j$ if the robber is at~$x$ on arrival.
+We take an exponential of this difference, so that a large difference will soon have a large influence on the choice of the next cop.
+Section~\ref{table} explains the choice of the exponential.
+In Section~\ref{choice} we consider each possible destination~$b$ in turn.
+We compare what happens in row~$x$ if we send the cop to~$b$ with what happens in row~$b$ if we send the cop to~$x$.
+This is exactly the comparison for which we prepared in Section~\ref{exchange}.
+After a suitable weighting, the gain in one order covers the loss in the other.
+Adding over all pairs then gives a single destination at which the sum of the table entries does not increase.
+
+\Needspace{16\baselineskip}
+\section{Choosing the moves of the cops}\label{play}
+
+We now turn to the proof.
+Let~$N[x]$ denote the closed neighbourhood of~$x$.
+Thus a player who is at~$x$ may move to any vertex of~$N[x]$.
+We write~$\RR_m(x)$ for the set of vertices at distance at most~$m$ from~$x$.
+As a player may wait, these are precisely the vertices the player can reach in~$m$ moves.
+
+\heading{The vectors of one cop.}
+Suppose that~$m$~rounds are left, the robber is at~$x$ and the cop is at~$b$.
+We shall define a set~$\HH_m(x,b)$ of vectors~\mbox{$g\in[0,1]^V$} that we may assign to the cop.
+For vectors~$w,g$ we write~\mbox{$\ip{w}{g}=\sum_{j\in V} w_jg_j$}.
+All weights will be nonnegative, and a weight vector is \emph{supported on} a set if it is zero outside that set.
+
+If there are no moves left and~\mbox{$x\ne b$}, we must have~\mbox{$g_x=0$}.
+This is the only restriction, as the robber can no longer end at any other vertex.
+If~\mbox{$x=b$}, we allow every vector in the cube.
+This defines~$\HH_0(x,b)$.
+
+For~\mbox{$m\ge1$} we ask that the cop can pass the following test.
+The robber moves to a vertex~\mbox{$y\in N[x]$}.
+We then give the cop any weights~$w$ supported on~\mbox{$\RR_{m-1}(y)$}.
+The cop must be able to move to a vertex~\mbox{$z\in N[b]$} and choose a new vector~\mbox{$f\in\HH_{m-1}(y,z)$} such that
+\begin{equation}\label{test}
+                         \ip{w}{f}\ge\ip{w}{g}.
+\end{equation}
+We put~$g$ in~$\HH_m(x,b)$ if it passes the test for every~$y$ and every such~$w$.
+The cop may use both~$y$ and~$w$ when choosing~$z$ and~$f$.
+
+It is important that we ask only for a good answer to one set of weights at a time.
+In Figure~\ref{fork}, for example, once the robber has waited, the cop may have to go up for one choice of the weights and down for another.
+
+\Needspace{10\baselineskip}
+We shall often want to choose a vector which is best for given weights.
+It will also be convenient to take averages of vectors.
+The next observation justifies both operations and gives us the simplest examples of vectors that pass all the tests.
+Let~$e_j$ denote the vector with a one at~$j$ and zeros elsewhere.
+
+\begin{lemma}\label{region}
+The set~$\HH_m(x,b)$ is nonempty, compact and convex.
+It contains~$e_j$ for every~\mbox{$j\in\RR_m(b)$}.
+\end{lemma}
+
+\begin{proof}
+The zero vector always passes the test.
+The assertions for~\mbox{$m=0$} follow from the definition.
+Suppose that~\mbox{$m\ge1$} and the assertions hold for~\mbox{$m-1$}.
+For fixed~$y$ and~$w$ the test is the single linear inequality
+\[
+  \ip{w}{g}\le
+  \max_{z\in N[b]}\ \max_{f\in\HH_{m-1}(y,z)}\ip{w}{f}.
+\]
+The maxima exist by induction.
+Intersecting the cube with all these closed half-spaces gives a compact convex set.
+
+If~\mbox{$j\in\RR_m(b)$}, the cop can take the first step of a walk of length~$m$ to~$j$.
+At the new vertex the cop can again choose~$e_j$ by induction, whatever move the robber has made.
+This gives equality in~\eqref{test}.
+\end{proof}
+
+In particular, the vector~\mbox{$(e_{j_1}+e_{j_2})/2$} that we used in Figure~\ref{fork} belongs to~$\HH_2(x,b)$, where~$x$ and~$b$ are the starting vertices of the robber and the cop.
+In this sense we can indeed count half a cop at each vertex.
+Let us now see how the cops can help each other.
+
+\heading{The vectors of a team.}
+We allow the cops to start pursuing the robber at different times.
+Until then they may wait or walk to a vertex chosen for them.
+A cop begins its pursuit just before a round, once the previous moves are complete.
+We then call it \emph{active}.
+At this moment, with~$m$~rounds left, we assign it a vector in~$\HH_m(x,b)$, where~$x$ and~$b$ are the current vertices of the robber and the cop.
+The cop stays active until the end.
+
+Let~$C_j$ be the sum of the entries at~$j$ of all the vectors at the moments when the cops became active.
+Thus we add to~$C_j$ only when a new cop becomes active.
+In addition, each active cop~$i$ has a current vector~$g^i$, which we change after every move.
+We shall use the freedom to choose the weights in~\eqref{test} to make the cops help one another.
+
+\begin{lemma}\label{team}
+The active cops can choose their moves so that, if the robber ends at a vertex~$j$ without meeting an active cop there in the last round, then~\mbox{$C_j\le\ln n$}.
+This holds for every choice of the times of activation and of the initial vectors allowed above.
+\end{lemma}
+
+\begin{proof}
+With~$m$~rounds left and the robber at~$x$, put
+\[
+  q_j=\prod_{i\text{ active}}(1-g^i_j),
+       \qquad
+  \Phi=\sum_{j\in\RR_m(x)}e^{C_j}q_j.
+\]
+At the beginning~\mbox{$C_j=0$} and the empty product is one, so~\mbox{$\Phi\le n$}.
+We show that we can keep~$\Phi$ from increasing.
+
+When a new cop becomes active with vector~$g$, the summand at~$j$ is multiplied by~\mbox{$e^{g_j}(1-g_j)\le1$}.
+When the robber moves from~$x$ to~$y$, we may delete all terms outside~\mbox{$\RR_{m-1}(y)$}, as this set is contained in~$\RR_m(x)$.
+
+It remains to choose the replies of the active cops.
+We do this one cop at a time.
+When it is the turn of cop~$i$, we use the weights
+\[
+ w_j=e^{C_j}\!\!\!\prod_{\substack{\ell\text{ active}\\\ell\ne i}}
+        (1-g^\ell_j)
+       \quad\text{for }j\in\RR_{m-1}(y),
+       \qquad w_j=0\quad\text{otherwise}.
+\]
+Here we use the new vectors of those cops whose moves we have already chosen, and the old vectors of all the others.
+
+Why are these the right weights?
+Take a vertex~$j$ the robber can still reach.
+If one of the other cops has entry one at~$j$, the weight~$w_j$ is zero.
+If all the others have entry zero, cop~$i$ has to take the full weight~$e^{C_j}$ into account.
+More precisely, while we choose the move of cop~$i$, the sum we are trying to control is
+\[
+                     \sum_j w_j-\ip{w}{g^i}.
+\]
+Condition~\eqref{test} now gives a move and a new vector for cop~$i$ which do not increase this sum.
+Once we have made all the choices, the cops move together.
+
+If the robber ends at~$j$ and all active cops miss, every current vector has entry zero at~$j$ by the definition of~$\HH_0$.
+Thus~\mbox{$q_j=1$} and~\mbox{$e^{C_j}=\Phi\le n$}.
+\end{proof}
+
+We have reduced our task to a question about the initial vectors.
+It suffices to make~\mbox{$C_j>L$} for every~$j$ by the end of the game.
+The cops need no information about the future moves of the robber when they carry out the strategy in Lemma~\ref{team}.
+
+\Needspace{14\baselineskip}
+\section{Exchanging the two starting vertices}\label{exchange}
+
+For nonnegative weights~$w$, let
+\[
+ M_m(x,b;w)=\max_{g\in\HH_m(x,b)}\ip{w}{g}.
+\]
+We wish to compare this number with the corresponding number when the robber starts at~$b$ and the cop starts at~$x$.
+The useful point is that if the largest score in the second game is small, we can write down a good vector for the first game without knowing an optimal strategy in either game.
+
+Suppose, for example, that all vertices are within reach of both players and that we give each vertex weight one.
+If in the game with the robber at~$b$ every allowed vector has sum at most~$A$, then in the game with the robber at~$x$ we may assign the cop the constant vector~$1/A$.
+In the induction below some vertices may go out of reach, and we must take a little care to keep all entries at most one.
+For a vector~\mbox{$v\ge0$}, let~\mbox{$[v]_j=\min\{1,v_j\}$}.
+
+\begin{lemma}\label{reverse}
+Let~\mbox{$w\ge0$} be supported on~$\RR_m(b)$, and let~\mbox{$A>0$}.\\
+If~\mbox{$M_m(b,x;w)\le A$}, then~\mbox{$[w/A]\in\HH_m(x,b)$}.
+\end{lemma}
+
+\begin{proof}
+We use induction on~$m$.
+If~\mbox{$m=0$} and~\mbox{$x\ne b$}, we have~\mbox{$w_x=0$} because~$w$ is supported on~$\{b\}$.
+This proves the claim in this case, and for~\mbox{$x=b$} there is nothing to show.
+
+Let~\mbox{$m\ge1$}.
+We have to pass the test for~$[w/A]$.
+Fix a move~$x$ to~$y$ of the robber and weights~\mbox{$t\ge0$} supported on~\mbox{$\RR_{m-1}(y)$}.
+Let~\mbox{$B>0$} be any upper bound on the best score after this move, that is,
+\begin{equation}\label{ub}
+                  \max_{z\in N[b]} M_{m-1}(y,z;t)\le B.
+\end{equation}
+We will prove~\mbox{$\ip{t}{[w/A]}\le B$}.
+Since we can take~$B$ as close to the maximum as we please, this will prove that the cop passes the test.
+
+Now exchange the two starting vertices, as in Figure~\ref{dualfig}.
+The robber moves from~$b$ to some~\mbox{$z\in N[b]$}.
+Whatever~$z$ is chosen, the cop at~$x$ replies by going to the vertex~$y$ that we fixed above.
+By~\eqref{ub} and the induction hypothesis,
+\[
+                     [t/B]\in\HH_{m-1}(z,y)
+                         \quad\text{for every }z\in N[b].
+\]
+In other words, the cop can keep the very same vector after every move of the robber.
+It follows directly from the test that~\mbox{$[t/B]\in\HH_m(b,x)$}.
+Hence~\mbox{$\ip{w}{[t/B]}\le A$}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},
+ r/.style={circle,draw=rust,line width=.9pt,fill=rust!6,minimum size=6.3mm,inner sep=0pt},
+ c/.style={rectangle,draw=sea,line width=.9pt,fill=sea!6,minimum size=6mm,inner sep=0pt},
+ fix/.style={-{Stealth[length=2mm]},line width=1.1pt},
+ many/.style={-{Stealth[length=1.8mm]},semithick,densely dashed}]
+\foreach \s in {0,1}{
+ \begin{scope}[xshift=\s*7.48cm]
+ \ifnum\s=0
+  \node at (0,1.58) {Testing $[w/A]$};
+  \node[r] (X) at (-1.35,.76) {$x$};
+  \node[r] (Y) at (1.32,.76) {$y$};
+  \node[c] (B) at (-1.35,-.65) {$b$};
+  \node[anchor=east,rust] at (-1.8,.76) {Robber};
+  \node[anchor=east,sea] at (-1.8,-.65) {Cop};
+  \draw[fix,rust] (X)--node[above]{fixed} (Y);
+ \else
+  \node at (0,1.58) {Keeping $[t/B]$};
+  \node[c] (X) at (-1.35,.76) {$x$};
+  \node[c] (Y) at (1.32,.76) {$y$};
+  \node[r] (B) at (-1.35,-.65) {$b$};
+  \node[anchor=east,sea] at (-1.8,.76) {Cop};
+  \node[anchor=east,rust] at (-1.8,-.65) {Robber};
+  \draw[fix,sea] (X)--node[above]{same reply} (Y);
+ \fi
+ \foreach \h in {-.06,-.65,-1.24}{
+   \ifnum\s=0
+    \draw[many,sea] (B)--(1.13,\h);
+    \node[draw=sea,fill=sea!6,inner sep=1.9pt] at (1.32,\h) {};
+   \else
+    \draw[many,rust] (B)--(1.13,\h);
+    \node[draw=rust,fill=rust!6,circle,inner sep=1.7pt] at (1.32,\h) {};
+   \fi
+ }
+ \node[right] at (1.56,-.65) {$z\in N[b]$};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{The robber moves first in both games.
+On the left we fix the move from~$x$ to~$y$ and consider all replies from~$b$.
+On the right the robber moves from~$b$ and the cop can make the same reply from~$x$ to~$y$ in every case.}
+\label{dualfig}
+\end{figure}
+
+There is one point left to check.
+If~\mbox{$w_j>0$}, there is a walk of length~$m$ from~$b$ to~$j$.
+For its first step~$z$ we have~\mbox{$e_j\in\HH_{m-1}(y,z)$} by Lemma~\ref{region}.
+Hence~\mbox{$t_j\le B$} by~\eqref{ub}.
+Thus cutting off the entries of~$t/B$ at one does not affect its scalar product with~$w$.
+We obtain
+\[
+ \ip{t}{[w/A]}\le\frac{\ip{w}{t}}A
+             =\frac BA\ip{w}{[t/B]}\le B ,
+\]
+as desired.
+\end{proof}
+
+When at least~$D$~rounds are left, every vertex can be reached from both starting vertices.
+The comparison then takes a particularly simple form.
+Notice that we can use different weights in the two games.
+
+\begin{lemma}\label{swap}
+Let~\mbox{$m\ge D$}, let~\mbox{$x,b\in V$} and let~\mbox{$w,t\ge0$}.
+Then
+\[
+             M_m(x,b;w)\, M_m(b,x;t)\ge\ip{w}{t}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put~\mbox{$A=M_m(b,x;t)$}.
+By Lemma~\ref{region} we have~\mbox{$A\ge t_j$} for every~$j$.
+If~\mbox{$A=0$}, then~\mbox{$t=0$} and we are done.
+Otherwise Lemma~\ref{reverse} gives~\mbox{$t/A\in\HH_m(x,b)$}.
+Testing this vector against~$w$ proves the assertion.
+\end{proof}
+
+For equal weights~\mbox{$w=t$} the right hand side is~$\|w\|_2^2$.
+Thus one of the two orders gives a score of at least~$\|w\|_2$, and so does the average of the two scores.
+This is the reason why the Euclidean norm occurs in the rest of the proof.
+
+\Needspace{16\baselineskip}
+\section{How many cops do we need?}\label{groups}
+
+Let us now describe what we want a group of cops to achieve.
+We write a vector of requests in the form~$Ru$, where~\mbox{$R\ge0$} and~$u$ belongs to the set
+\[
+            \UU=\{u\in\mathbb R^V: u_j>0\text{ for every }j,
+                                       \ \|u\|_2\le1\}.
+\]
+Here~$Ru_j$ is the total contribution we would still like to obtain at~$j$ from the groups that have yet to leave.
+Thus~$R$ is an upper bound on the length of the request.
+We allow~\mbox{$\|u\|_2<1$} because we shall take averages of unit vectors.
+
+Suppose that a group of~$k$~cops is to leave now, and that there will be~\mbox{$m\ge D$}~rounds left when it arrives.
+We have to choose~$k$~vertices~$b_1,\ldots,b_k$ now.
+When the group arrives we shall see the vertex~$x$ of the robber.
+At that time we can choose vectors~\mbox{$g^i_x\in\HH_m(x,b_i)$} and add their sum~$c_x$ to the vector~$C$ of Lemma~\ref{team}.
+
+\Needspace{12\baselineskip}
+The following is the main lemma of the paper.
+If we could always arrange that~\mbox{$c_x\ge ku$}, it would be easy to count the cops.
+We give ourselves some freedom by allowing the next group to start with a different vector~$v_x$ for each~$x$.
+The destinations of the present group must work for all~$x$.
+
+\begin{lemma}\label{group}
+Let~\mbox{$m\ge D$},~\mbox{$k\ge1$} and~\mbox{$u\in\UU$}.
+We can choose~\mbox{$b_1,\ldots,b_k\in V$} so that for every~\mbox{$x\in V$} there are vectors~\mbox{$g^i_x\in\HH_m(x,b_i)$} and~\mbox{$v_x\in\UU$} such that, with~\mbox{$c_x=\sum_{i=1}^k g^i_x$}, we have
+\begin{equation}\label{offer}
+                       (9k-8L)u\le c_x+8k v_x .
+\end{equation}
+The inequality holds at every vertex.
+\end{lemma}
+
+We prove Lemma~\ref{group} in the next two sections.
+For the moment, let us see how to use it.
+If~\mbox{$v_x=u$}, the group contributes at least~\mbox{$(k-8L)u$}.
+More generally, if~$v_{xj}$ is smaller than~$u_j$, the group has to contribute more at~$j$.
+Where~$v_{xj}$ is larger, we are allowed to leave more work for the next group.
+The bound on the length of~$v_x$ makes it possible to control all these changes at once.
+
+\enlargethispage{\baselineskip}
+\heading{The choice of the group sizes.}
+If the present request is~$Ru$, we would like to write \mbox{$Ru\le c_x+Sv_x$}, with~$S$ appreciably smaller than~$R$.
+We would also like to spend about \mbox{$R-S$}~cops in this step.
+Ignoring the term~$8L$ in~\eqref{offer} for a moment, we should take~\mbox{$k=R/9$} and~\mbox{$S=8R/9$}.
+The following small adjustment takes care of this term, even when~$R$ is small.
+
+\begin{lemma}\label{schedule}
+Given~\mbox{$R\ge0$}, put
+\[
+  k=\left\lceil R/9+16(L+1)\right\rceil,\qquad
+  S=\min\{16R/17,\,8k\}.
+\]
+For the vectors in Lemma~\ref{group} we then have, for every~$x$,
+\[
+                 Ru\le c_x+Sv_x,
+        \qquad    k+S\le R+153(L+1).
+\]
+\end{lemma}
+
+\begin{proof}
+Put~\mbox{$A=9k-8L$}.
+By our choice of~$k$ we have~\mbox{$A\ge R$}.
+Also~\mbox{$k\ge16L$}, so~\mbox{$A\ge17k/2$}.
+Multiply~\eqref{offer} by~\mbox{$R/A\le1$}.
+Since~\mbox{$c_x\ge0$} and
+\[
+                    \frac{8kR}{A}\le\min\{8k,16R/17\}=S,
+\]
+this gives the first assertion.
+For the second, observe that~\mbox{$k+S\le9k\le R+144(L+1)+9$}.
+\end{proof}
+
+We are ready to put the groups together.
+It will be useful to keep in mind that every group has two tasks.
+It first travels for~$D$~rounds.
+It then helps the cops who have already arrived to keep the sum in Lemma~\ref{team} small.
+We leave a full~$D$~rounds after the arrival of the last group, so that Lemma~\ref{swap} is available even for that group.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=3.08cm,y=1cm,every node/.style={font=\small}]
+ \foreach \i/\name in {0/0,1/D,2/2D,3/3D,4/{T=4D}}{
+  \node[above] at (\i,0.07) {$\name$};
+  \draw[ink!34,densely dotted] (\i,0)--(\i,-2.36);
+ }
+ \draw[ink,semithick,-{Stealth}] (-.08,0)--(4.09,0);
+ \foreach \i/\u/\v in {0/0/1,1/1/2,2/2/3}{
+   \fill[sea!8] (\i,{-0.83-.64*\i}) rectangle ({\i+1},{-.33-.64*\i});
+   \node[sea] at ({\i+.5},{-.58-.64*\i}) {Group $\u$ travels};
+   \draw[sea,thick] (\i,{-.83-.64*\i}) -- ({\i+1},{-.83-.64*\i});
+   \draw[ink,thick,-{Stealth}] ({\i+1},{-.83-.64*\i})--(4,{-.83-.64*\i});
+   \node[above,ink] at ({2.5+.5*\i},{-.83-.64*\i}) {pursuit};
+   \fill[rust] ({\i+1},{-.83-.64*\i}) circle (2.6pt);
+   \node[sea] at (\i,-3.18) {$R_{\u} u_{\u}$};
+   \node[rust] at ({\i+1},-2.66) {$c^{\i}$};
+ }
+ \node[sea] at (3,-3.18) {$R_3 u_3$};
+ \node[anchor=west,rust] at (3.53,-2.66) {Contribution};
+ \node[anchor=west,sea] at (3.53,-3.18) {Request};
+ \foreach \i in {0,1,2}{
+  \draw[ink!60,-{Stealth}] ({\i+.23},-3.18)--({\i+.77},-3.18);
+ }
+\end{tikzpicture}
+\caption{Three groups illustrate the timing.
+At each dot the robber's position is known and the arriving cops choose their initial vectors.
+Their sum~$c^a$ and the new request~\mbox{$R_{a+1}u_{a+1}$} together cover the old request~$R_au_a$.
+The last~$D$~rounds are used entirely for pursuit.}
+\label{timing}
+\end{figure}
+
+\Needspace{14\baselineskip}
+\begin{proof}[Proof of Theorem~\ref{main} assuming Lemma~\ref{group}]
+We first fix the number of groups and the request to be made to the first group.
+We take the same request at every vertex, a little larger than~$L$.
+More precisely, let
+\[
+ R_0=\sqrt n\,L+1,\qquad
+ u_{0j}=\frac1{\sqrt n}\quad(j\in V),\qquad
+ h=\lceil68(L+1)\rceil .
+\]
+We use~$h$~groups and play for~\mbox{$T=(h+1)D$}~rounds, after the initial wait.
+We start all cops at a common vertex of our choice.
+Figure~\ref{timing} illustrates the order in which the groups leave and become active.
+
+\heading{When does a group leave?}
+For~\mbox{$0\le a<h$}, apply Lemma~\ref{schedule} with~\mbox{$R=R_a$}.
+Let~$k_a$ be the resulting group size and let~\mbox{$R_{a+1}=S$}.
+These numbers are fixed before the game begins.
+Group~$a$ waits until time~$aD$.
+By then we have a vector~\mbox{$u_a\in\UU$}.
+We apply Lemma~\ref{group} with this vector,~\mbox{$k=k_a$} and~\mbox{$m=(h-a)D$}.
+The cops of the group go to the chosen vertices, using shortest paths and waiting if necessary.
+
+At time~\mbox{$(a+1)D$} we see the position~$x$ of the robber.
+The cops of group~$a$ become active with the vectors given by Lemma~\ref{group} for this~$x$.
+We write~$c^a$ for their sum and set~\mbox{$u_{a+1}=v_x$}.
+We use Lemma~\ref{team} to choose the replies of all active cops throughout the game.
+
+\heading{Why is the robber caught?}
+Fix any play of the robber.
+By Lemma~\ref{schedule}, at every stage of this play we have
+\[
+              R_au_a\le c^a+R_{a+1}u_{a+1}.
+\]
+Adding along the play, all intermediate requests cancel.
+Hence at the end of the game
+\[
+             C=\sum_{a=0}^{h-1} c^a
+                 \ \ge\ R_0u_0-R_hu_h .
+\]
+Since~\mbox{$R_{a+1}\le(16/17)R_a$} and~\mbox{$16/17\le e^{-1/17}$}, we have
+\[
+           R_h\le R_0e^{-h/17}<1/n .
+\]
+Indeed,~\mbox{$R_0\le n^2$} by~\mbox{$\ln n\le n-1$}, and~\mbox{$h/17\ge4(L+1)$}.
+Every entry of~$u_h$ is at most one.
+Consequently, for every vertex~$j$,
+\[
+                 C_j\ge L+\frac1{\sqrt n}-R_h>L .
+\]
+By Lemma~\ref{team} the robber cannot escape.
+
+\heading{How many cops have we used?}
+The same cancellation works for the number of cops.
+Each time we lower the bound on the length of the request from~$R_a$ to~\mbox{$R_{a+1}$}, we use at most~\mbox{$R_a-R_{a+1}+153(L+1)$}~cops.
+Adding the second inequality of Lemma~\ref{schedule} gives
+\[
+  \sum_{a=0}^{h-1} k_a
+  \le R_0-R_h+153h(L+1)
+  \le \sqrt n\,L+11\,000(L+1)^2 ,
+\]
+where we used~\mbox{$h\le69(L+1)$}.
+This proves the claimed bound.
+\end{proof}
+
+\heading{Where does the logarithm come from?}
+The factor~$\ln n$ in the leading term is already present in Lemma~\ref{team}, where we have to deal with~$n$~possible last vertices.
+We will also take the logarithm of the number of entries in a table of size~$n^2$.
+As we shall now see, this costs us only~$O(\ln n)$~extra cops in each of~$O(\ln n)$~groups and thus only affects the second term in our bound.
+
+\Needspace{24\baselineskip}
+\section{Choosing the destinations one at a time}\label{table}
+
+We are left with the proof of Lemma~\ref{group}.
+Fix~\mbox{$m\ge D$} and~\mbox{$u\in\UU$}.
+We now forget about all the other groups and consider only the~$k$~cops that are about to leave.
+We have to choose their destinations before we know the position~$x$ of the robber on arrival.
+
+Let us see what we would like to achieve with the first cop.
+Suppose we send this cop to~$b$.
+For every possible~$x$ we may choose a vector~\mbox{$g_x\in\HH_m(x,b)$}.
+If we could obtain~\mbox{$g_x\ge u$} for all~$x$, we could simply repeat the choice~$k$~times.
+In general we will be short at some entries of~$u$.
+We therefore also choose, for each~$x$, a unit vector~$p_x$ with strictly positive entries describing how we would like to distribute the work of the next group.
+
+To understand what to ask of these two vectors, write inequality~\eqref{offer} in the form
+\[
+           k u+8k(u-v_x)-c_x\le 8L u .
+\]
+We plan to take for~$v_x$ the average of the~$k$ vectors~$p_x$ and for~$c_x$ the sum of the~$k$ vectors~$g_x$.
+The present cop then contributes
+\begin{equation}\label{short}
+                   (u_j-g_{xj})+8(u_j-p_{xj})
+\end{equation}
+to the left hand side at~$(x,j)$.
+If~\mbox{$p_{xj}=u_j$}, this is just the amount by which the cop falls short at~$j$.
+If we ask for more help at~$j$ in the next group, then~\mbox{$p_{xj}>u_j$} and the second term reduces this amount.
+
+We start with a table~$W$ of ones.
+We give more weight to a pair~$(x,j)$ whenever the sum of~\eqref{short} grows large compared with~$u_j$.
+This is the method of multiplicative weights~\cite{ahk}.
+As in Raghavan's work~\cite{raghavan}, we use a sum of exponentials to guide each choice.
+The next lemma shows that we can keep this sum from increasing.
+
+\begin{lemma}\label{action}
+Let~$W$ be any table with strictly positive entries.
+We can choose one vertex~$b$ and, for every~\mbox{$x\in V$}, a positive unit vector~$p_x$ and a vector~\mbox{$g_x\in\HH_m(x,b)$} such that the new table
+\begin{equation}\label{update}
+ W'_{xj}=W_{xj}\exp\left(
+            \frac{8(u_j-p_{xj})+(u_j-g_{xj})}{4u_j}\right)
+\end{equation}
+satisfies~\mbox{$\sum_{x,j} W'_{xj}\le\sum_{x,j} W_{xj}$}.
+\end{lemma}
+
+Let us first see how the size of the table enters the bound.
+
+\begin{proof}[Proof of Lemma~\ref{group} assuming Lemma~\ref{action}]
+Start with the table of ones and apply Lemma~\ref{action} once for each cop.
+Denote the successive choices by~$b_i,p_x^i,g_x^i$, for~\mbox{$1\le i\le k$}.
+Put
+\[
+           c_x=\sum_{i=1}^k g_x^i,\qquad
+           v_x=\frac1k\sum_{i=1}^k p_x^i .
+\]
+Then~$v_x$ has positive entries and norm at most one by the triangle inequality.
+The sum of the entries in the final table is at most~$n^2$.
+In particular, for each individual pair~$(x,j)$, multiplying the~$k$ factors in~\eqref{update} gives
+\[
+             \exp\left(\frac{9ku_j-8kv_{xj}-c_{xj}}{4u_j}\right)
+                      \le n^2 .
+\]
+Taking natural logarithms and multiplying by~$4u_j$ gives~\mbox{$9ku_j-8kv_{xj}-c_{xj}\le 8Lu_j$}, as required.
+\end{proof}
+
+We make all choices before the group leaves.
+On arrival we use only the row for the actual position~$x$ of the robber.
+We make no claim that the choices can be computed efficiently.
+
+\Needspace{33\baselineskip}
+\section{Finding one destination for all rows}\label{choice}
+
+We now prove Lemma~\ref{action}.
+For each row~$x$ we first choose a vector~$p_x$ without knowing~$b$.
+We then choose a vector~$g_{xb}$ for each possible destination~$b$.
+These choices are made by two successive minimizations.
+The question is whether one~$b$ works well for all rows taken together.
+
+Let~$\Delta_{xb}$ be the decrease in the sum of row~$x$ if we choose~$b$.
+A decrease may be negative.
+Suppose that we have found positive numbers~$a_x$, one for each row, such that
+\begin{equation}\label{pairgoal}
+           \frac{\Delta_{xb}}{a_x}+
+           \frac{\Delta_{bx}}{a_b}\ge0
+           \qquad(x,b\in V).
+\end{equation}
+Then~\mbox{$a_b\Delta_{xb}+a_x\Delta_{bx}\ge0$}.
+Summing over all ordered pairs gives
+\[
+                2\sum_b a_b\sum_x\Delta_{xb}\ge0 .
+\]
+Some column~$b$ of the table of decreases therefore has nonnegative sum.
+Sending the cop to this vertex proves Lemma~\ref{action}.
+Figure~\ref{tables} shows which entries we shall compare.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.09cm,y=.56cm,every node/.style={font=\small}]
+\foreach \s in {0,1}{
+ \begin{scope}[xshift=\s*7.6cm]
+ \ifnum\s=0
+   \node at (2.5,1.55) {Last vertex $j$};
+   \node at (2.5,.54) {$j$};
+   \node[anchor=east] at (-.08,-1.5) {$x$};
+   \fill[sea!13] (0,-1) rectangle (5,-2);
+   \fill[sea!29] (2,-1) rectangle (3,-2);
+   \node at (2.5,-1.5) {$W_{xj}$};
+   \node at (2.5,-5.75) {Weights $W$};
+ \else
+   \node at (2.5,1.55) {Destination of the cop};
+   \node at (1.5,.54) {$x$};
+   \node at (3.5,.54) {$b$};
+   \node[anchor=east] at (-.08,-1.5) {$x$};
+   \node[anchor=east] at (-.08,-3.5) {$b$};
+   \fill[sea!12] (3,0) rectangle (4,-5);
+   \fill[sea!29] (3,-1) rectangle (4,-2);
+   \fill[rust!19] (1,-3) rectangle (2,-4);
+   \draw[ink!53,thin,dashed] (0,0)--(5,-5);
+   \draw[ink!90,thick,{Stealth[length=1.4mm]}-{Stealth[length=1.4mm]}]
+      (2.06,-2.94)--(2.94,-2.06);
+   \node at (3.5,-1.5) {$\Delta_{xb}$};
+   \node at (1.5,-3.5) {$\Delta_{bx}$};
+   \node at (2.5,-5.75) {Decreases $\Delta$};
+ \fi
+ \foreach \i in {0,1,...,5}{
+   \draw[ink!40] (0,-\i)--(5,-\i) (\i,0)--(\i,-5);
+ }
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{In both tables the row tells us where the robber is on arrival.
+If the cop goes to~$b$, we subtract the new sum of the shaded row from its old sum to obtain~$\Delta_{xb}$.
+We compare it with~$\Delta_{bx}$, where the cop goes to~$x$ and the robber is at~$b$.
+We need a column of~$\Delta$ with nonnegative sum.}
+\label{tables}
+\end{figure}
+
+\subsection{Two elementary observations}
+
+The first observation tells us where to find weights to which we can apply Lemma~\ref{swap}.
+Suppose we minimize a differentiable function~$F$ over a compact convex set~$K$.
+At a minimum~$z$, the derivative towards any~\mbox{$y\in K$} is nonnegative.
+Indeed, the segment from~$z$ to~$y$ lies in~$K$, so the function~\mbox{$t\mapsto F(z+t(y-z))$} takes its minimum on~$[0,1]$ at~\mbox{$t=0$}.
+Its right derivative there is~\mbox{$\ip{\nabla F(z)}{y-z}\ge0$}.
+This gives
+\begin{equation}\label{normal}
+               \ip{-\nabla F(z)}{y}\le\ip{-\nabla F(z)}{z}
+                       \qquad(y\in K).
+\end{equation}
+In other words, the point~$z$ gives the largest possible score for the weights~\mbox{$-\nabla F(z)$}.
+In both applications these weights will be positive.
+
+The second observation helps us estimate how much the sum of a row changes.
+If an entry changes from~$r$ to~$s$, we know the ratio~$r/s$ from~\eqref{update}.
+Taking its logarithm will give us a linear expression in the vectors we chose.
+To pass from this logarithm to the difference~\mbox{$r-s$} we use
+
+\begin{equation}\label{elementary}
+            r-s\ge s\ln(r/s)+(\sqrt r-\sqrt s)^2
+            \qquad(r,s>0).
+\end{equation}
+Indeed, after subtracting the square and dividing by~$2s$, this is just~\mbox{$\ln t\le t-1$} with~\mbox{$t=\sqrt{r/s}$}.
+
+\Needspace{21\baselineskip}
+\subsection{Two choices for each row}
+\heading{First choose how much to leave to the next group.}
+Fix a row~$x$.
+We first use only the term~\mbox{$8(u_j-p_j)$} in the numerator in~\eqref{update}.
+Put
+\[
+           W^*_{xj}(p)=W_{xj}\exp\left(\frac{8(u_j-p_j)}{4u_j}\right).
+\]
+Choose~$p_x$ to minimize~\mbox{$\sum_j W^*_{xj}(p)$} over the compact convex set of all~\mbox{$p\ge0$} with~\mbox{$\|p\|_2\le1$}, and write~\mbox{$W^*_{xj}=W^*_{xj}(p_x)$}.
+
+The negative gradient at~$p_x$ has entries~\mbox{$8W^*_{xj}/(4u_j)$}, all of which are positive.
+By~\eqref{normal},~$p_x$ maximizes the scalar product with this vector on the nonnegative part of the unit ball.
+By Cauchy--Schwarz the unique such point is the vector itself divided by its length.
+In particular~$p_x$ is a positive unit vector and there is a number~\mbox{$a_x>0$} with
+\begin{equation}\label{scale}
+                        \frac{W^*_{xj}}{4u_j}=a_xp_{xj}
+                            \qquad(j\in V).
+\end{equation}
+These are the numbers~$a_x$ we will use in~\eqref{pairgoal}.
+Notice that we have chosen them before considering any destination~$b$.
+
+\heading{Then choose the vector of the cop.}
+Now fix~$b$ as well.
+Choose~\mbox{$g_{xb}\in\HH_m(x,b)$} minimizing
+\[
+                   \sum_j W^*_{xj}
+                      \exp\left(\frac{u_j-g_j}{4u_j}\right)
+                 \qquad\text{over }g\in\HH_m(x,b).
+\]
+The minimum exists by Lemma~\ref{region}.
+Write~$W^b_{xj}$ for the resulting entries.
+For a fixed~$b$ this is precisely the table~$W'$ in~\eqref{update}.
+Put
+\begin{equation}\label{weight}
+      w_{xbj}=\frac{W^b_{xj}}{4u_ja_x}
+             =p_{xj}\exp\left(\frac{u_j-g_{xbj}}{4u_j}\right).
+\end{equation}
+This time the negative gradient has entries~$a_xw_{xbj}$.
+By convexity of~$\HH_m(x,b)$ we may again use~\eqref{normal}.
+Dividing by~$a_x$ gives
+\begin{equation}\label{maximizer}
+                 \ip{w_{xb}}{g_{xb}}=M_m(x,b;w_{xb}).
+\end{equation}
+This gives us exactly the score we need to apply Lemma~\ref{swap}.
+
+\subsection{How much do we gain in one row?}
+
+Let us express the decrease in the sum of the row in terms of the weights we have just found.
+We keep the square in~\eqref{elementary} because we shall have to compare two different sets of weights when we exchange~$x$ and~$b$.
+
+\begin{lemma}\label{row}
+Let~\mbox{$\Delta_{xb}=\sum_j(W_{xj}-W^b_{xj})$}.
+With the choices above we have
+\[
+ \frac{\Delta_{xb}}{a_x}\ \ge\
+ M_m(x,b;w_{xb})-\ip{u}{w_{xb}}
+       +2\sum_j u_j\bigl(\sqrt{w_{xbj}}-\sqrt{u_j}\bigr)^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix a last vertex~$j$.
+For the duration of this calculation write~$u,p,g,w$ for the four numbers~$u_j,p_{xj},g_{xbj},w_{xbj}$, and write~\mbox{$W,W^*,W^b,a$} for the three entries and~$a_x$.
+We estimate the two changes separately.
+
+For the first change we only need the logarithm in~\eqref{elementary}.
+Using~\eqref{scale} gives
+\[
+ \frac{W-W^*}{a}
+       \ge \frac{W^*}{a}\ln\frac{W}{W^*}
+       =8p(p-u)=4(p^2-u^2)+4(p-u)^2 .
+\]
+For the second change we keep the square.
+By~\eqref{scale} and~\eqref{weight} we have~\mbox{$W^*/a=4up$} and~\mbox{$W^b/a=4uw$}.
+It follows that
+\[
+ \frac{W^*-W^b}{a}
+    \ge\frac{W^b}{a}\ln\frac{W^*}{W^b}
+       +\frac{(\sqrt{W^*}-\sqrt{W^b})^2}{a}
+    = w(g-u)+4u(\sqrt p-\sqrt w)^2 .
+\]
+
+We now combine the two squares so as to remove~$p$ from them.
+Since
+\begin{align*}
+ (p-u)^2 &=(\sqrt p+\sqrt u)^2(\sqrt p-\sqrt u)^2\\
+         &\ge u(\sqrt p-\sqrt u)^2,
+\end{align*}
+we obtain
+\begin{align*}
+ 4(p-u)^2+4u(\sqrt p-\sqrt w)^2
+    &\ge4u\bigl((\sqrt u-\sqrt p)^2+(\sqrt p-\sqrt w)^2\bigr)\\
+    &\ge2u(\sqrt u-\sqrt w)^2 .
+\end{align*}
+Thus the decrease in this entry, divided by~$a$, is at least
+\[
+            4(p^2-u^2)+w(g-u)+2u(\sqrt u-\sqrt w)^2 .
+\]
+When we sum over~$j$, the first term gives~\mbox{$4(\|p_x\|_2^2-\|u\|_2^2)\ge0$}.
+The sum of the terms~$wg$ is~$M_m(x,b;w_{xb})$ by~\eqref{maximizer}.
+This proves the lemma.
+\end{proof}
+
+\subsection{Putting the two orders together}
+
+We can now see what the squares are good for.
+The two sets of weights~$w_{xb}$ and~$w_{bx}$ may be different, so we compare their geometric mean with their arithmetic mean, one entry at a time.
+The difference between the two means is half the square of the difference of the square roots.
+
+\begin{proof}[Proof of Lemma~\ref{action}]
+Fix~$x,b$ and write~\mbox{$w=w_{xb}$} and~\mbox{$t=w_{bx}$}.
+By the arithmetic and geometric mean inequality and Lemma~\ref{swap},
+\begin{align*}
+ M_m(x,b;w)+M_m(b,x;t)
+      &\ge 2\sqrt{\ip{w}{t}}
+       \ \ge\ 2\sum_j u_j\sqrt{w_jt_j}.
+\end{align*}
+The last step is Cauchy--Schwarz applied to~$u$ and the vector with entries~$\sqrt{w_jt_j}$, using~\mbox{$\|u\|_2\le1$}.
+
+In the two estimates of Lemma~\ref{row} we have to subtract~\mbox{$\ip{u}{w}+\ip{u}{t}$} from the sum of the two scores.
+In the lower bound just obtained, the term at~$j$ then becomes
+\[
+  2u_j\sqrt{w_jt_j}-u_j(w_j+t_j)
+           =-u_j(\sqrt{w_j}-\sqrt{t_j})^2 .
+\]
+This is where we need the two squares that we kept in Lemma~\ref{row}.
+Adding them gives
+\begin{align*}
+ \frac{\Delta_{xb}}{a_x}+\frac{\Delta_{bx}}{a_b}
+ &\ge \sum_j u_j\Bigl(
+    -(\sqrt{w_j}-\sqrt{t_j})^2
+    +2(\sqrt{w_j}-\sqrt{u_j})^2
+    +2(\sqrt{t_j}-\sqrt{u_j})^2\Bigr)\\
+ &=\sum_j u_j\bigl(\sqrt{w_j}+\sqrt{t_j}-2\sqrt{u_j}\bigr)^2
+ \ \ge\ 0 .
+\end{align*}
+This is~\eqref{pairgoal}.
+As we saw at the beginning of the section, there is a~$b$ with~\mbox{$\sum_x\Delta_{xb}\ge0$}.
+For this~$b$ we take~\mbox{$g_x=g_{xb}$} in~\eqref{update}.
+This proves Lemma~\ref{action} and completes the proof of Theorem~\ref{main}.
+\end{proof}
+
+\heading{Where do the constants come from?}
+Reading the last calculation backwards, we see why we wanted the coefficient~$2$ in front of the square in Lemma~\ref{row}.
+To obtain it we used two squares with coefficient~$4$, one for each of the two choices in a row.
+One~$4$ comes from splitting~\mbox{$8p(p-u)$} into two terms and the other from the denominator~$4u$ in~\eqref{update}.
+
+\clearpage
+\section{The formal proof}\label{formal}
+
+We have formalized the proof of Theorem~\ref{main} in Lean~4~\cite{lean} using Mathlib~\cite{mathlib}.
+We briefly describe the statements in the formalization so that a reader who would like to check the correspondence with the game can start with the relevant definitions.
+
+\heading{The game.}
+The file \texttt{MeynielLog.lean} defines a team as a list of vertices.
+Repetitions are allowed.
+A legal move pairs each position of the old list with the position of the same cop in the new list.
+The predicate \texttt{CatchesWithin} describes the ordinary game with a given number of moves left.
+It checks for capture before and after the cops move.
+In \texttt{WinsWith} the choice of the initial list precedes the choice of the starting vertex of the robber.
+The lemma \texttt{ordinary} justifies the initial wait and the use of a meeting at the prescribed last time.
+In the formal proof we use a common travel time~$d$ for all pairs of vertices.
+The lemma \texttt{commonTime} gives such a time by connectedness.
+Here we simply took~\mbox{$d=D$}.
+
+\heading{The two statements.}
+The first of the two main statements, \texttt{Pursuit.winningTeam}, gives a winning team of size at most~\mbox{$\sqrt n\,\ln n+11\,000(1+\ln n)^2$}.
+In particular the set of winning team sizes is nonempty.
+The statement \texttt{Pursuit.meyniel\_logarithmic} takes the least such size and uses~\mbox{$\ln n\ge1/2$} for~\mbox{$n\ge2$} to obtain
+\[
+             c(G)\le\sqrt n\,\ln n+99\,000(\ln n)^2 .
+\]
+We have made no attempt to optimize the constant in the second term.
+
+\begin{center}
+\small
+\begin{tabularx}{.98\linewidth}{@{}lX@{}}
+\toprule
+Part of the proof & Corresponding files in \texttt{MeynielLog/}\\
+\midrule
+Vectors and exchange & \texttt{Basic.lean} (\texttt{Good}, \texttt{polar}, \texttt{exchange})\\
+Moves of the active cops & \texttt{Play.lean} (\texttt{response}, \texttt{advance}, \texttt{travel})\\
+One group & \texttt{Batch.lean} (\texttt{pack}, \texttt{batch})\\
+Choosing one destination & \texttt{Ball.lean}, \texttt{Scalar.lean}, \texttt{Pair.lean}, \texttt{Step.lean}\\
+Group sizes and final count & \texttt{Schedule.lean}, \texttt{Bound.lean}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\heading{Reading the files alongside the proof.}
+The definition \texttt{Good} describes our set~$\HH_m(x,b)$.
+It uses every positive upper bound on the possible scores after the move, just as in~\eqref{ub}.
+This is equivalent to our test~\eqref{test}, since by Lemma~\ref{region} the largest score is attained.
+
+Here we follow~$\Phi$ forwards along a play.
+In the formal proof the same estimate is used in an induction on the number of groups still to leave.
+In \texttt{Schedule.lean} the statement called \texttt{Reserve} combines the bound for the active cops with the request for the remaining groups.
+There are also two small differences in the calculations.
+The formal proof of Lemma~\ref{schedule} considers the two possible values of~$S$ separately.
+For~\eqref{normal} the formal proof uses an elementary estimate for the exponential along the line segment.
+
+\heading{Checking the proof.}
+The accompanying source and proof export were checked with Lean~4.37.1.
+The export was also checked by the independent type checker Nanoda~\cite{nanoda}.
+The only axioms used are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The file \texttt{lean/README.md} explains how to rebuild the source and how to check the supplied proof export without downloading Mathlib.
+
+\heading{Note on the preparation of this draft.}
+OpenAI's Codex was used in developing the deterministic proof, writing and checking the Lean formalization, and preparing the text and figures.
+
+\clearpage
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{3pt}
+
+\bibitem{af}
+M.~Aigner and M.~Fromme.
+\doi{10.1016/0166-218X(84)90073-8}{A game of cops and robbers}.
+\emph{Discrete Applied Mathematics} \textbf{8} (1984), 1--12.
+
+\bibitem{ahk}
+S.~Arora, E.~Hazan and S.~Kale.
+\doi{10.4086/toc.2012.v008a006}{The multiplicative weights update method: a meta-algorithm and applications}.
+\emph{Theory of Computing} \textbf{8} (2012), 121--164.
+
+\bibitem{survey}
+W.~Baird and A.~Bonato.
+\doi{10.4310/JOC.2012.v3.n2.a6}{Meyniel's conjecture on the cop number: a survey}.
+\emph{Journal of Combinatorics} \textbf{3} (2012), 225--238.
+
+\bibitem{chin}
+E.~Chiniforooshan.
+\doi{10.1002/jgt.20291}{A better bound for the cop number of general graphs}.
+\emph{Journal of Graph Theory} \textbf{58} (2008), 45--48.
+
+\bibitem{lean}
+L.~de Moura and S.~Ullrich.
+\doi{10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}.
+In \emph{Automated Deduction (CADE 28)}, Springer, 2021, 625--635.
+
+\bibitem{erde}
+J.~Erde.
+\href{https://arxiv.org/abs/2611.36721v2}{A proof of the weak Meyniel Conjecture}.
+Preprint, arXiv:2611.36721v2, 2026.
+
+\bibitem{frankl}
+P.~Frankl.
+\doi{10.1016/0166-218X(87)90033-3}{Cops and robbers in graphs with large girth and Cayley graphs}.
+\emph{Discrete Applied Mathematics} \textbf{17} (1987), 301--305.
+
+\bibitem{fkl}
+A.~Frieze, M.~Krivelevich and P.-S.~Loh.
+\doi{10.1002/jgt.20591}{Variations on cops and robbers}.
+\emph{Journal of Graph Theory} \textbf{69} (2012), 383--402.
+
+\bibitem{gen1}
+J.~Geneson.
+\href{https://www.researchgate.net/publication/418284188_The_weak_Meyniel_conjecture_is_true}{The weak Meyniel conjecture is true}.
+Preprint, 24 November 2026.
+
+\bibitem{gen2}
+J.~Geneson.
+\href{https://github.com/jgeneson/weak-meyniel}{The weak Meyniel conjecture in Lean 4}.
+Lean project, 2026.
+See \texttt{Meyniel/TwoThirds.lean}.
+
+\bibitem{gen3}
+J.~Geneson.
+\href{https://github.com/jgeneson/cop-number-upper-bound}{Upper bounds for the cop number}.
+Lean project, 2026.
+See \texttt{UpperBound.lean} and \texttt{ChronologicalCopy.lean}.
+
+\bibitem{lu}
+L.~Lu and X.~Peng.
+\doi{10.1002/jgt.20642}{On Meyniel's conjecture of the cop number}.
+\emph{Journal of Graph Theory} \textbf{71} (2012), 192--205.
+
+\bibitem{mathlib}
+The mathlib Community.
+\doi{10.1145/3372885.3373824}{The Lean mathematical library}.
+In \emph{Certified Programs and Proofs (CPP 2020)}, ACM, 2020.
+
+\bibitem{nanoda}
+\href{https://github.com/ammkrn/nanoda_lib}{Nanoda}.
+An external type checker for Lean~4, \texttt{nanoda\_lib}.
+
+\bibitem{nw}
+R.~Nowakowski and P.~Winkler.
+\doi{10.1016/0012-365X(83)90160-7}{Vertex-to-vertex pursuit in a graph}.
+\emph{Discrete Mathematics} \textbf{43} (1983), 235--239.
+
+\bibitem{pralat}
+P.~Pra{\l}at.
+\href{https://ajc.maths.uq.edu.au/pdf/46/ajc_v46_p285.pdf}{When does a random graph have constant cop number?}
+\emph{Australasian Journal of Combinatorics} \textbf{46} (2010), 285--296.
+
+\bibitem{quilliot}
+A.~Quilliot.
+\emph{Jeux et points fixes sur les graphes}.
+Th\`ese de troisi\`eme cycle, Universit\'e de Paris VI, 1978.
+
+\bibitem{raghavan}
+P.~Raghavan.
+\doi{10.1016/0022-0000(88)90003-7}{Probabilistic construction of deterministic algorithms: approximating packing integer programs}.
+\emph{Journal of Computer and System Sciences} \textbf{37} (1988), 130--143.
+
+\bibitem{scott}
+A.~Scott and B.~Sudakov.
+\doi{10.1137/100812963}{A bound for the cops and robbers problem}.
+\emph{SIAM Journal on Discrete Mathematics} \textbf{25} (2011), 1438--1442.
+
+\end{thebibliography}
+\end{document}

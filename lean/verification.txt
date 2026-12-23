@@ -1,0 +1,61 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+✔ [4133/4153] Built MeynielLog.Basic (1.3s)
+✔ [4135/4153] Built MeynielLog.Ball (1.1s)
+✔ [4137/4153] Built MeynielLog.Scalar (997ms)
+✔ [4139/4153] Built MeynielLog.Pair (858ms)
+✔ [4141/4153] Built MeynielLog.Step (944ms)
+✔ [4143/4153] Built MeynielLog.Batch (950ms)
+✔ [4145/4153] Built MeynielLog.Play (824ms)
+✔ [4147/4153] Built MeynielLog.Schedule (1.4s)
+✔ [4149/4153] Built MeynielLog.Bound (1.1s)
+ℹ [4151/4153] Built MeynielLog (942ms)
+info: MeynielLog.lean:114:0: 'Pursuit.winningTeam' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MeynielLog.lean:115:0: 'Pursuit.meyniel_logarithmic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (4153 jobs).
+def Pursuit.board : {V : Type} → SimpleGraph V → Pursuit.Board V :=
+fun {V} G => { step := fun x y => x = y ∨ G.Adj x y, stay := ⋯ }
+def Pursuit.CatchesWithin : {V : Type} → SimpleGraph V → ℕ → List V → V → Prop :=
+fun {V} G x x_1 x_2 => Nat.brecOn (motive := fun x => List V → V → Prop) x (Pursuit.CatchesWithin._f G) x_1 x_2
+def Pursuit.WinsWith : {V : Type} → SimpleGraph V → ℕ → Prop :=
+fun {V} G k => ∃ cs, cs.length = k ∧ ∀ (x : V), ∃ t, Pursuit.CatchesWithin G t cs x
+def Pursuit.copNumber : {V : Type} → SimpleGraph V → ℕ :=
+fun {V} G => sInf {k | Pursuit.WinsWith G k}
+Pursuit.winningTeam {V : Type} [Fintype V] (G : SimpleGraph V) (hc : G.Connected) :
+  ∃ k,
+    Pursuit.WinsWith G k ∧
+      ↑k ≤ √↑(Fintype.card V) * Real.log ↑(Fintype.card V) + 11000 * (Real.log ↑(Fintype.card V) + 1) ^ 2
+Pursuit.meyniel_logarithmic {V : Type} [Fintype V] (G : SimpleGraph V) (hc : G.Connected) (hn : 2 ≤ Fintype.card V) :
+  ↑(Pursuit.copNumber G) ≤ √↑(Fintype.card V) * Real.log ↑(Fintype.card V) + 99000 * Real.log ↑(Fintype.card V) ^ 2
+'Pursuit.winningTeam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pursuit.meyniel_logarithmic' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying MeynielLog.Pair
+replaying MeynielLog.Play
+replaying MeynielLog.Bound
+replaying MeynielLog.Basic
+replaying MeynielLog.Step
+replaying MeynielLog.Schedule
+replaying MeynielLog.Batch
+replaying MeynielLog.Ball
+replaying MeynielLog.Scalar
+replaying MeynielLog
+Lean default kernel accepts the solution
+theorem Pursuit.meyniel_logarithmic :
+  forall {V : Type 0} [inst._@.MeynielLog.2473758446._hygCtx._hyg.3 : Fintype V]
+    (G : SimpleGraph V),
+  SimpleGraph.Connected G → LE.le (OfNat.ofNat 2) (Fintype.card V) → LE.le
+    (Nat.cast (Pursuit.copNumber G))
+    (HAdd.hAdd
+      (HMul.hMul (Real.sqrt (Nat.cast (Fintype.card V))) (Real.log (Nat.cast (Fintype.card V))))
+      (HMul.hMul (OfNat.ofNat 99000)
+        (HPow.hPow (Real.log (Nat.cast (Fintype.card V))) (OfNat.ofNat 2)))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 18112 declarations with no errors
+Verification passed.
