@@ -12,6 +12,8 @@ The proof gives a deterministic rule for choosing the moves of the cops. The Lea
 
 ## Paper
 
+The [Zenodo preprint](https://doi.org/10.5281/zenodo.25604552) is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 Read the [manuscript](output/pdf/meyniel-deterministic.pdf) or open the [LaTeX source](output/pdf/meyniel-deterministic.tex). The figures and bibliography are part of the source. With TeX Live installed, build the paper from the repository root with
 
 ```sh
