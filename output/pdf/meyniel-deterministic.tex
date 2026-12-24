@@ -25,7 +25,6 @@
 \newcommand{\RR}{\mathcal R}
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
 \newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1}\enspace\ignorespaces}
-\newcommand{\introedit}[2]{\textcolor{red}{#1} \textcolor{blue}{#2}}
 \newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
 \pagestyle{fancy}
 \fancyhf{}
@@ -76,11 +75,10 @@ For every connected graph~$G$ on~\mbox{$n\ge 2$}~vertices we have
                     c(G)\le \sqrt n\,\ln n+O((\ln n)^2).
 \]
 \end{theorem}
-Throughout the paper~$\ln$ denotes the natural logarithm. {\color{red}There are constructions of graphs where $\Omega(\sqrt{n})$ cops are necessary, for example incidence graphs of a projective plane of order~$q$.
-It has~\mbox{$2(q^2+q+1)$}~vertices, every vertex has~\mbox{$q+1$}~neighbours and the graph has girth six. Aigner and Fromme~\cite{af} showed that the cop number of a graph of girth at least five is at least its minimum degree.  Hence we need at least~\mbox{$q+1$}~cops on this graph, see also Pra{\l}at~\cite[Theorem~4.1 and Corollary~4.2]{pralat}. Note that if a graph has girth at least $5$ and the robber is at a vertex $x$, each cop has at most one neighbour in $N(x)$. Hence if there are less than $\deg(x)$ cops, the robber has a move he can make without being caught in the round.}
+Throughout the paper~$\ln$ denotes the natural logarithm.
 
-{\color{blue}There are constructions of graphs where~$\Omega(\sqrt n)$~cops are necessary. Consider, for example, the incidence graph of a projective plane of order~$q$. It has~\mbox{$2(q^2+q+1)$}~vertices, every vertex has~\mbox{$q+1$}~neighbours and the graph has girth six. Such planes exist for every prime power~$q$. Aigner and Fromme~\cite{af} showed that the cop number of a graph of girth at least five is at least its minimum degree. Hence we need at least~\mbox{$q+1$}~cops on this graph, see also Pra{\l}at~\cite[Theorem~4.1 and Corollary~4.2]{pralat}. Note that if a graph has girth at least five and the robber is at a vertex~$x$, each cop who has not caught him can guard at most one vertex of~$N(x)$, that is, can catch the robber if he were to move to that vertex. If she is in~$N(x)$, she rules out only her own vertex, since there is no triangle. Otherwise she has at most one neighbour in~$N(x)$, since there is no cycle of length four.
-Hence if there are fewer than~$\deg(x)$~cops, the robber has a move he can make without being caught in the round.} Clow~\cite[Theorem~1.1]{clow} also gave a more general upper bound in terms of the girth~$g$ and the minimum degree~\mbox{$\delta\ge 2$}, namely
+There are constructions of graphs where~$\Omega(\sqrt n)$~cops are necessary. Consider, for example, the incidence graph of a projective plane of order~$q$. It has~\mbox{$2(q^2+q+1)$}~vertices, every vertex has~\mbox{$q+1$}~neighbours and the graph has girth six. Such planes exist for every prime power~$q$. Aigner and Fromme~\cite{af} showed that the cop number of a graph of girth at least five is at least its minimum degree. Hence we need at least~\mbox{$q+1$}~cops on this graph, see also Pra{\l}at~\cite[Theorem~4.1 and Corollary~4.2]{pralat}. Note that if a graph has girth at least five and the robber is at a vertex~$x$, each cop who has not caught him can guard at most one vertex of~$N(x)$, that is, can catch the robber if he were to move to that vertex. If she is in~$N(x)$, she rules out only her own vertex, since there is no triangle. Otherwise she has at most one neighbour in~$N(x)$, since there is no cycle of length four.
+Hence if there are fewer than~$\deg(x)$~cops, the robber has a move he can make without being caught in the round. Clow~\cite[Theorem~1.1]{clow} also gave a more general upper bound in terms of the girth~$g$ and the minimum degree~\mbox{$\delta\ge 2$}, namely
 \[
   c(G)=O\!\left(\frac{n\ln n}{(\delta-1)^{\lfloor(g+1)/4\rfloor}}\right).
 \]
@@ -96,7 +94,7 @@ Lu and Peng~\cite{lu} and, independently, Scott and Sudakov~\cite{scott} obtaine
 Frieze, Krivelevich and Loh~\cite{fkl} obtained a similar bound when the robber may move faster.
 Note that the denominator grows faster than any fixed power of~$\ln n$, yet more slowly than~$n^\varepsilon$ for every~\mbox{$\varepsilon>0$}.
 Until recently, the \emph{weak Meyniel conjecture} was also open.
-It \introedit{asks}{asks whether}~\mbox{$O(n^{1-\varepsilon})$}~cops can win the game for some fixed~\mbox{$\varepsilon>0$}.
+It asks whether~\mbox{$O(n^{1-\varepsilon})$}~cops can win the game for some fixed~\mbox{$\varepsilon>0$}.
 
 Very recently, Erde~\cite{erde} and, independently, Geneson~\cite{gen1} answered this question by proving that~$O(n^{3/4}\ln n)$~cops suffice.
 In two further projects written in Lean, Geneson reports bounds of~\mbox{$n^{2/3+o(1)}$}~\cite{gen2} and~\mbox{$n^{17/28+o(1)}$}~\cite{gen3}.
@@ -195,7 +193,7 @@ Other possible last vertices are left out of this example.}
 
 \heading{How should the two cops move?}
 Let us call~\mbox{$1-g_j$} the fraction left uncovered at~$j$ by a cop with vector~$g$ (which in our case, just has two entries, but has more in general). We multiply the uncovered fractions of the two cops, separately for each vertex.
-To begin with, the product is~$1/4$ at each vertex. The first cop uses as weights the fractions left uncovered by the second cop. These are equal, so the first cop may choose the upper road. \introedit{His}{Her} new fractions become~$(0,1)$. The second cop now uses the new fractions~$(0,1)$ of the first cop and takes the lower road. The sum of the products goes from~$1/2$ to~$1/2$ to~$0$, although the product at~$j_2$ went up after the first choice. Whichever of~$j_1$ and~$j_2$ the robber now chooses, one of the cops can meet him there.
+To begin with, the product is~$1/4$ at each vertex. The first cop uses as weights the fractions left uncovered by the second cop. These are equal, so the first cop may choose the upper road. Her new fractions become~$(0,1)$. The second cop now uses the new fractions~$(0,1)$ of the first cop and takes the lower road. The sum of the products goes from~$1/2$ to~$1/2$ to~$0$, although the product at~$j_2$ went up after the first choice. Whichever of~$j_1$ and~$j_2$ the robber now chooses, one of the cops can meet him there.
 
 In Section~\ref{play} we shall do this for all cops and all vertices. We will give each cop a vector when she begins to pursue the robber. The vector changes as the cop moves, but we also keep a copy of the initial vector.
 If the robber finally escapes at~$j$, the sum of the initial entries at~$j$ can be at most~$\ln n$.
@@ -204,12 +202,7 @@ We may therefore multiply the weight of~$j$ by~$e^{g_j}$ without increasing the 
 The initial sum over all possible last vertices is~$n$, and the product at a vertex where the robber escapes is one.
 
 \heading{Why should a square root appear?}
-{\color{red}Suppose the robber is at~$x$ and a cop is at~$b$.
-Give weight one to each of the~$n$~vertices.
-How large can we make the sum of the entries of the cop's vector?
-We might expect the answer to depend very much on~$x$ and~$b$.
-However, if there are at least~$D$~rounds left, the answer for~$(x,b)$~times the answer for~$(b,x)$ is at least~$n$. Thus the average of the two answers is at least~$\sqrt n$. We prove this in Section~\ref{exchange} for arbitrary weights, by following just the first move in each of the two games.}
-{\color{blue}Suppose the robber is at~$x$, a cop is at~$b$ and at least~$D$~rounds are left.
+Suppose the robber is at~$x$, a cop is at~$b$ and at least~$D$~rounds are left.
 How large can we make the sum of the entries of an allowed vector for the cop?
 Each entry lies in~$[0,1]$, but the cop must also pass the following test.
 After each move of the robber, we may give any nonnegative weights to the vertices where he can still end the game.
@@ -218,7 +211,7 @@ At the end, if she misses him, her entry at his last vertex must be zero.
 Now let~$A$ be the largest sum of entries we can obtain when we exchange the starting vertices of the cop and the robber.
 Since the cop has time to reach any one vertex and wait there, she can put a one at that vertex and zeros elsewhere, so~\mbox{$A\ge1$}.
 The key step in Section~\ref{exchange} is to show that in the original game the cop may then use the vector with every entry equal to~$1/A$.
-Its entries add up to~$n/A$, so the product of the two maxima is at least~$n$, and their average is at least~$\sqrt n$.}
+Its entries add up to~$n/A$, so the product of the two maxima is at least~$n$, and their average is at least~$\sqrt n$.
 
 If we could get a contribution of~$1/\sqrt n$ at each vertex from each cop, then a little more than~$\sqrt n\,\ln n$~cops would suffice.
 There are two difficulties.
@@ -263,7 +256,7 @@ All weights will be nonnegative, and a weight vector is \emph{supported on} a se
 
 If there are no moves left and~\mbox{$x\ne b$}, we must have~\mbox{$g_x=0$}.
 This is the only restriction.
-If~\mbox{$x=b$}, we allow every vector with entries \introedit{between $0,1$}{in~$[0,1]$}.
+If~\mbox{$x=b$}, we allow every vector with entries in~$[0,1]$.
 This defines~$\HH_0(x,b)$.
 
 For~\mbox{$m\ge1$} we ask that the cop can pass the following test.
@@ -394,7 +387,7 @@ Let~\mbox{$w\ge0$} be supported on~$\RR_m(b)$, and let~\mbox{$A>0$}. If~\mbox{$M
 
 \begin{proof}
 We use induction on~$m$.
-If~\mbox{$m=0$} and~\mbox{$x\ne b$}, we have~\mbox{$w_x=0$} because~$w$ is supported on~$\{b\}$ and hence $[w/A]$ is supported on~$\{b\}$. \introedit{This proves the claim in this case, as this is the only restriction for a vector in $\HH_m(x,b)$.}{Thus~\mbox{$[w/A]_x=0$}, which is the only restriction on a vector in~$[0,1]^V$ in this case.}  For~\mbox{$x=b$} there is nothing to show as every vector with entries \introedit{between $0,1$}{in~$[0,1]$} is in $\HH_m(x,b)$.
+If~\mbox{$m=0$} and~\mbox{$x\ne b$}, we have~\mbox{$w_x=0$} because~$w$ is supported on~$\{b\}$ and hence $[w/A]$ is supported on~$\{b\}$. Thus~\mbox{$[w/A]_x=0$}, which is the only restriction on a vector in~$[0,1]^V$ in this case.  For~\mbox{$x=b$} there is nothing to show as every vector with entries in~$[0,1]$ is in $\HH_m(x,b)$.
 
 Let~\mbox{$m\ge1$}.
 We have to pass the test for~$[w/A]$.
